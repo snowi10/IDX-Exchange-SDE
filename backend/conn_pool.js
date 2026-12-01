@@ -8,6 +8,6 @@ const pool = mysql.createPool({
     password: process.env.MYSQL_ROOT_PASSWORD,
     database: process.env.MYSQL_DATABASE,
     port: process.env.DATABASE_PORT
-})
+});
 
 module.exports = pool;
