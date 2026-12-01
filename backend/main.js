@@ -34,11 +34,10 @@ app.get('/api/health', async (req, res) => {
     }
 });
 
-// Local port.
-app.listen(process.env.BACKEND_PORT, () => {
-    console.log(`App is running on port ${process.env.BACKEND_PORT}`);
-})
-
 
 // Add properties route file.
 app.use('/api/properties', properties);
+
+
+
+module.exports = app;

@@ -20,6 +20,7 @@ export default function ListingsPage() {
     const [currentPage, setCurrentPage] = useState(0);
     const [itemsPerPage, setItemsPerPage] = useState(0);
     const [showOrderBy, setShowOrderBy] = useState(false);
+    const [minPriceFirst, setMinPriceFirst] = useState(false);
 
     // Convert filters object to string 
     const filtersString = filtersToString(filters);
@@ -35,25 +36,58 @@ export default function ListingsPage() {
         setSubmitted(true);
         setFilters({ ...filters, offset: 0});
         setCurrentPage(0);
+
+        if (filters.maxPrice && filters.minPrice) {
+            
+            // Do not let the maximum price less than the minimum price.
+            if (minPriceFirst && parseInt(filters.minPrice) > parseInt(filters.maxPrice)) {
+                setFilters({... filters, maxPrice: filters.minPrice});
+            }
+            // Do not let the minimum price be greater than the maximum price.
+            else if (!minPriceFirst && parseInt(filters.maxPrice) < parseInt(filters.minPrice)) {
+                setFilters({... filters, minPrice: filters.maxPrice});
+            }
+        }
     }
     
-    // TODO: Create function for not letting minPrice be greater than maxPrice and maxPrice be less than minPrice.
     // Handle changing filters in the PropertyFilters component.
     function handleFilterChange(e) {
+
         // Only allow filter changes if the page is not currently loading.
-        if (!loading) {
-            setSubmitted(false);
-            setFilters({... filters, [e.target.name]: e.target.value});
-            console.log(filters);
+        if (loading) {
+            return;
         }
+
+        // Figure out if the minimum price or the maximum price filter was changed first.
+        if (e.target.name === 'minPrice') {
+            if (filters.maxPrice) {
+                setMinPriceFirst(false);
+            }
+            else {
+                setMinPriceFirst(true);
+            }
+        }
+        else if (e.target.name === 'maxPrice') {
+            if (filters.minPrice) {
+                setMinPriceFirst(true);
+            }
+            else {
+                setMinPriceFirst(false);
+            }
+        }
+
+        setSubmitted(false);
+        setFilters({... filters, [e.target.name]: e.target.value});
     }
 
     // Handle clearing filters in the PropertyFilters component.
     function handleClearFilters() {
+
         // Only allow clearing filters if the page is not currently loading.
         if (!loading) {
             setSubmitted(true);
             setFilters({});
+            setMinPriceFirst(false);
             setShowOrderBy(false);
             setCurrentPage(0);
         }
