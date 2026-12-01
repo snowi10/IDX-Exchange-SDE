@@ -1,6 +1,7 @@
-const pool = require('../conn_pool.js');
 const request = require('supertest');
 const app = require('../main.js');
+
+// TODO: Get server to close after tests.
 
 describe('GET /api/properties', () => {
     const TOTAL_PROP = 55212;

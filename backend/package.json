@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node server.js",
     "server": "nodemon server.js",
-    "test": "jest --coverage",
+    "test": "cross-env NODE_ENV=test jest --coverage",
     "dev": "nodemon server.js"
   },
   "dependencies": {
