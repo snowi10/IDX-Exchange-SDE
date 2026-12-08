@@ -6,7 +6,7 @@ import styles from './PropertyFilters.module.css';
  * @param {function} onFilterChange - To handle changes within the filters form. 
  * @param {function} onClearFilters - To handle clearing the previous filters. 
  * @param {function} onSortByChange - To handle the 'Sort By' filter.
- * @param {object} filters - Keys representing the names of the filters and their values. 
+ * @param {object} filters - The values of filters. 
  * @param {boolean} showOrderBy - Specifies if the 'Order' filter should be displayed or not.
  */
 export function PropertyFilters({ onSubmit, onFilterChange, onClearFilters, onSortByChange, filters, showOrderBy }) {

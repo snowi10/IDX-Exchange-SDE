@@ -42,3 +42,7 @@ app.listen(process.env.BACKEND_PORT, () => {
 
 // Add properties route file.
 app.use('/api/properties', properties);
+
+app.use('/api/properties', properties);
+
+module.exports = app;

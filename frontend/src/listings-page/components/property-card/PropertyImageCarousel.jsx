@@ -5,7 +5,7 @@ import styles from './PropertyCard.module.css';
  * @param {string} photo - The URL of the photo to be displayed for a property card.
  * @param {number} currentPhoto - The index number of the current photo of a property.
  * @param {number} totalPhotos - The total number of photos of a property.
- * @param {object} style - To either display or not display the PropertyImageCarousel for a property.
+ * @param {object} style - The values either display or not display the PropertyImageCarousel for a property.
  * @param {function} setPhotoIsLoading - To set whether the photo is loading or not.
  * @param {function} onPrevPhotoClick - To handle when the button to move to the previous photo is clicked on.  
  * @param {function} onNextPhotoClick - To handle when the button to move to the next photo is clicked on.
