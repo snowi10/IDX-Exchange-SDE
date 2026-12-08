@@ -7,23 +7,22 @@ import { Pagination } from './components/pagination/Pagination';
 import { errorBoundaryMessage } from '../common/errorBoundaryMessage';
 import styles from './ListingsPage.module.css';
 
+// TODO: Create custom hook for setting previous session state.
 /**
  * The component for the main property listings page.
  */
 export default function ListingsPage() {
     const [loading, setLoading] = useState(true);
     const [errorMessage, setErrorMessage] = useState(null); 
+
     const [properties, setProperties] = useState([])
     const [totalProperties, setTotalProperties] = useState(0);
-    const [submitted, setSubmitted] = useState(false);
-    const [filters, setFilters] = useState({});
-    const [currentPage, setCurrentPage] = useState(0);
     const [itemsPerPage, setItemsPerPage] = useState(0);
+    const [currentPage, setCurrentPage] = useState(0);
+
+    const [filters, setFilters] = useState({});
     const [showOrderBy, setShowOrderBy] = useState(false);
     const [minPriceFirst, setMinPriceFirst] = useState(false);
-
-    // Convert filters object to string 
-    const filtersString = filtersToString(filters);
 
     // The first number and the last number of the properties in a page. 
     const firstPropertyNum = (itemsPerPage * currentPage) + 1;
@@ -33,25 +32,31 @@ export default function ListingsPage() {
     // Handle filters form submission in the PropertyFilters component.
     function handleOnSubmit(e) {
         e.preventDefault();
-        setSubmitted(true);
-        setFilters({ ...filters, offset: 0});
-        setCurrentPage(0);
+        let currentFilters = { ...filters, offset: 0 };
 
         if (filters.maxPrice && filters.minPrice) {
-            
+
             // Do not let the maximum price less than the minimum price.
             if (minPriceFirst && parseInt(filters.minPrice) > parseInt(filters.maxPrice)) {
-                setFilters({... filters, maxPrice: filters.minPrice});
+                currentFilters = { ...currentFilters, maxPrice: filters.minPrice };
             }
             // Do not let the minimum price be greater than the maximum price.
             else if (!minPriceFirst && parseInt(filters.maxPrice) < parseInt(filters.minPrice)) {
-                setFilters({... filters, minPrice: filters.maxPrice});
+                currentFilters = { ...currentFilters, minPrice: filters.maxPrice };
             }
         }
+
+		setFilters(currentFilters);
+        setCurrentPage(0);
+        sessionStorage.setItem('filters', JSON.stringify(currentFilters));
+        sessionStorage.setItem('currentPage', String(0));
+
+		getProperties(filters, setFilters, setProperties, setTotalProperties, setItemsPerPage, setErrorMessage, setLoading);
     }
     
     // Handle changing filters in the PropertyFilters component.
     function handleFilterChange(e) {
+		let currentFilters = { ...filters, [e.target.name]: e.target.value }
 
         // Only allow filter changes if the page is not currently loading.
         if (loading) {
@@ -59,25 +64,28 @@ export default function ListingsPage() {
         }
 
         // Figure out if the minimum price or the maximum price filter was changed first.
-        if (e.target.name === 'minPrice') {
-            if (filters.maxPrice) {
-                setMinPriceFirst(false);
-            }
-            else {
-                setMinPriceFirst(true);
-            }
-        }
-        else if (e.target.name === 'maxPrice') {
-            if (filters.minPrice) {
-                setMinPriceFirst(true);
-            }
-            else {
-                setMinPriceFirst(false);
-            }
+        switch(e.target.name) {
+            case 'minPrice': 
+                if (filters.maxPrice) {
+                    setMinPriceFirst(false);
+                }
+                else {
+                    setMinPriceFirst(true);
+                }
+            break;
+
+            case 'maxPrice':
+                if (filters.minPrice) {
+                    setMinPriceFirst(true);
+                }
+                else {
+                    setMinPriceFirst(false);
+                }
+            break;
         }
 
-        setSubmitted(false);
-        setFilters({... filters, [e.target.name]: e.target.value});
+        setFilters(currentFilters);
+		sessionStorage.setItem('filters', JSON.stringify(currentFilters));
     }
 
     // Handle clearing filters in the PropertyFilters component.
@@ -85,16 +93,20 @@ export default function ListingsPage() {
 
         // Only allow clearing filters if the page is not currently loading.
         if (!loading) {
-            setSubmitted(true);
-            setFilters({});
             setMinPriceFirst(false);
             setShowOrderBy(false);
             setCurrentPage(0);
+            setFilters({});
+            sessionStorage.clear();
+
+			getProperties({}, setFilters, setProperties, setTotalProperties, 
+				setItemsPerPage, setErrorMessage, setLoading);
         }
     }
 
-    // Handle showing the "Order" filter when the "Sort by" filter changes.
+    // Handle showing the 'Order' filter when the 'Sort by' filter changes.
     function handleOnSortByChange(e) {
+
         // Only allow filter changes if the page is not currently loading.
         if (loading) {
             return;
@@ -104,103 +116,77 @@ export default function ListingsPage() {
             delete filters?.orderBy;
             handleFilterChange(e);
             setShowOrderBy(false);
+			sessionStorage.setItem('showOrderBy', 'false');
         }
         else {
             handleFilterChange(e);
             setShowOrderBy(true);
+			sessionStorage.setItem('showOrderBy', 'true');
         }
     }
 
     // Handle moving to the previous page.
     function handlePrevClick() {
         const prevPage = currentPage - 1;
+        const currentFilters = { ...filters, offset: (prevPage * itemsPerPage) };
 
         // Only move to the previous page if applicable.
         if (currentPage > 0) {
-            setSubmitted(true);
             setCurrentPage(prevPage);
-            setFilters({... filters, offset: (prevPage * itemsPerPage)})
+            setFilters(currentFilters)
+            sessionStorage.setItem('currentPage', prevPage.toString());
+            sessionStorage.setItem('filters', JSON.stringify(currentFilters));
+
+			getProperties(currentFilters, setFilters, setProperties, setTotalProperties, setItemsPerPage, setErrorMessage, setLoading);
         }
     }
 
     // Handle moving to the next page.
     function handleNextClick() {
         const nextPage = currentPage + 1;
+        const currentFilters = { ...filters, offset: (nextPage * itemsPerPage) };
 
         // Only move to the next page if applicable.
-        if (lastPropertyNum + 1 < totalProperties) {
-            setSubmitted(true);
+        if (lastPropertyNum < totalProperties) {
             setCurrentPage(nextPage);
-            setFilters({... filters, offset: (nextPage * itemsPerPage)})
+            setFilters(currentFilters);
+            sessionStorage.setItem('currentPage', nextPage.toString());
+            sessionStorage.setItem('filters', JSON.stringify(currentFilters));
+
+			getProperties(currentFilters, setFilters,  setProperties, setTotalProperties, setItemsPerPage, setErrorMessage, setLoading);
        }
     }
 
     // Handle moving to a specific page number.
     function handlePageClick(e) {
+        const page = e.target.value - 1;
+        const currentFilters = { ...filters, offset: (page * itemsPerPage) };
+
         // Only move to the specified page if the user is not currently on it.
         if (parseInt(e.target.value) !== currentPage + 1) {
-            setSubmitted(true);
-
-            const page = e.target.value - 1;
             setCurrentPage(page);
+            setFilters(currentFilters);
+            sessionStorage.setItem('currentPage', page.toString());
+            sessionStorage.setItem('filters', JSON.stringify(currentFilters));
 
-            setFilters({... filters, offset: (page * itemsPerPage)});
+			getProperties(currentFilters, setFilters, setProperties, setTotalProperties, setItemsPerPage, setErrorMessage, setLoading);
         }
     }
 
-    // Fetch default properties when first loading the page.
+    // Fetch properties when first loading the page.
     useEffect(() => {
-        const fetchDefaultProperties = async () => {
-            try {
-                const response = await fetchProperties(filtersString);
-                const { updatedProperties, propertyData } = createPropertyCards(response);
-                setProperties(updatedProperties);
-                setTotalProperties(propertyData.total);
-                setItemsPerPage(updatedProperties.length); // Default items per page on the first load of the page.
-            }
-            catch (error) {
-                setErrorMessage(error.message);
-            }
-            finally {
-                setLoading(false);
-            }
-        }
 
-        fetchDefaultProperties();
+		// Fetch properties from previous session. 
+		if (sessionStorage.filters) {
+			getPreviousProperties(setLoading, setProperties, setFilters, setTotalProperties, setCurrentPage, setItemsPerPage, setShowOrderBy);
+		}	
+		// Fetch default properties.
+		else {
+			getProperties({}, setFilters, setProperties, setTotalProperties, setItemsPerPage, 
+				setErrorMessage, setLoading);
+		}
 
     }, []);
-
-    // Fetch filtered properties when users submit a request.
-    useEffect(() => {
-        const fetchFilteredProperties = async () => {
-            try {
-                if (submitted) {
-                    setLoading(true);
-                    const response = await fetchProperties(filtersString);
-                    const { updatedProperties, propertyData } = createPropertyCards(response);
-                    setProperties(updatedProperties);
-                    setTotalProperties(propertyData.total);
-
-                    // Use the limit added in the filters for specifying items per page.
-                    // Otherwise, use the default items per page that was set on the first load of the page.
-                    if (filters?.limit) {
-                        setItemsPerPage(filters.limit);
-                    }
-                }
-            }
-            catch (error) {
-                setErrorMessage(error.message);
-            }
-            finally {
-                setSubmitted(false);
-                setLoading(false); 
-            }
-        }
-
-        fetchFilteredProperties(); 
-
-    }, [submitted]);
-
 
     // TODO: Create better UI for error message.
     // UI for error messages.
@@ -252,6 +238,74 @@ export default function ListingsPage() {
 }
 
 /**
+ * Fetch list of properties to display.
+ * @param {object} filters - The values of the filters to apply when fetching the properties. 
+ * @param {function}  setProperties - To set the list of properties. 
+ * @param {function}  setFilters - To set the filters of the property list.
+ * @param {function}  setTotalProperties - To set the total number of properties received. 
+ * @param {function}  setItemsPerPage - To set the number of properties to display per page.
+ * @param {function}  setErrorMessage - To set the error message if an error occurs.
+ * @param {function}  setLoading - To set the loading state before and after fetching the properties.
+ **/
+async function getProperties(filters, setFilters, setProperties, setTotalProperties, setItemsPerPage, setErrorMessage, setLoading) {
+    try {
+		setLoading(true);
+
+		// Fetch properties.
+		const filtersString = filtersToString(filters);
+		const response = await fetchProperties(filtersString);
+		const { updatedProperties, propertyData } = createPropertyCards(response);
+
+		setProperties(updatedProperties);
+		setTotalProperties(propertyData.total);
+		sessionStorage.setItem('propertyData', JSON.stringify(response));
+		sessionStorage.setItem('totalProperties', (propertyData.total).toString());
+
+		// Use the limit added in the filters object for specifying items per page.
+		// Otherwise, set the limit as the number of properties received and set items per page.
+		if (filters?.limit) {
+			setItemsPerPage(filters.limit);
+			sessionStorage.setItem('itemsPerPage', (filters.limit).toString());
+		}
+		else {
+			setFilters({ ...filters, limit: updatedProperties.length })
+			setItemsPerPage(updatedProperties.length); 
+			sessionStorage.setItem('itemsPerPage', updatedProperties.length);
+		}
+    }
+    catch (error) {
+		setErrorMessage(error.message);
+    }
+    finally {
+		setLoading(false); 
+    }
+}
+
+/**
+ * Get the properties from the previous session.
+ * @param {function} setLoading - To set the loading state to 'false' when getting the properties. 
+ * @param {function} setProperties - To set the properties from the previous session. 
+ * @param {function} setFilters - To set the filters from the previous session. 
+ * @param {function} setTotalProperties - To set the total properties from the previous session. 
+ * @param {function} setCurrentPage - To set the current page from the previous session. 
+ * @param {function} setItemsPerPage - To set the items per page from the previous session. 
+ * @param {function} setShowOrderBy - To set the 'Order' filter from the previous session. 
+ **/
+function getPreviousProperties(setLoading, setProperties, setFilters, setTotalProperties, setCurrentPage, setItemsPerPage, setShowOrderBy) {
+	setLoading(false);
+
+	const { updatedProperties } = 
+		createPropertyCards(JSON.parse(sessionStorage.getItem('propertyData')));
+
+	setProperties(updatedProperties);
+	setFilters(JSON.parse(sessionStorage.getItem('filters')));
+	setTotalProperties(parseInt(sessionStorage.getItem('totalProperties')));
+	setCurrentPage(parseInt(sessionStorage.getItem('currentPage')));
+	setItemsPerPage(parseInt(sessionStorage.getItem('itemsPerPage')));
+	setShowOrderBy(sessionStorage.getItem('showOrderBy') === 'true' ? true : false);
+}
+
+/**
  * Create PropertyCard components for each property in the JSON response.
  * @param {json} propertyData - The JSON response of the list of properties. 
  * @return a list of PropertyCard components and the JSON of property data.
@@ -292,7 +346,7 @@ function createPropertyCards(propertyData) {
 
 /**
  * Convert the object of filters into an HTTP parameters request.
- * @param {object} filters - Keys representing the names of the filters and their values. 
+ * @param {object} filters - The values of the filters. 
  * @returns the HTTP parameters request in a string.
  */
 function filtersToString(filters) {
