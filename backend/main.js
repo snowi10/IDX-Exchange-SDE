@@ -38,6 +38,4 @@ app.get('/api/health', async (req, res) => {
 // Add properties route file.
 app.use('/api/properties', properties);
 
-
-
 module.exports = app;
