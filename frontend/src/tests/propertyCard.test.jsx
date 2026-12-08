@@ -1,6 +1,6 @@
 import { BrowserRouter } from 'react-router';
 import { test, describe, expect } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { PropertyCard } from '../listings-page/components/property-card/PropertyCard';
 
 const mockId = 1;
