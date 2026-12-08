@@ -1,5 +1,5 @@
-import styles from './PropertyMap.module.css';
-
+import './PropertyMap.module.css';
+ 
 /** 
  * The component for displaying the property on Google Maps.  
  * @param {number} latitude - The latitude of the property.

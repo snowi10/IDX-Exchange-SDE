@@ -1,5 +1,5 @@
 import { useParams, useLocation } from 'react-router';
-import { useEffect, useState, useRef, useLayoutEffect } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { fetchPropertyDetail, fetchOpenhouseDetail } from '../api/client';
 import { createFullAddress } from '../common/createFullAddress.js';
@@ -16,15 +16,16 @@ export default function PropertyDetailPage() {
     const [openhouseDetails, setOpenhouseDetails] = useState([]);
     const [descriptionIsOverflowing, setDescriptionIsOverflowing] = useState(false);
     const [descriptionShowMore, setDescriptionShowMore] = useState(false);
+
     const { id } = useParams();
-    const thisPath = useLocation();
+    const thisPage = useLocation();
     const descriptionText = useRef(null);
 
     let descriptionShowText = '';
     let descriptionDisplay = {};
-    let descriptionEllipsisDisplay = {};
+    let descriptionEllipsisDisplay;
     let descriptionShowMoreDisplay = {};
-    let breakDisplay = {};
+    let breakDisplay;
 
     // Add 'Show more' button for long property description.
     if (descriptionIsOverflowing) {
@@ -39,7 +40,7 @@ export default function PropertyDetailPage() {
         breakDisplay = {display: 'none'};
     }
 
-    // To handle showing more of the description of a property.
+    // Handle showing more of the description of a property.
     function handleOnShowClick() {
         if (descriptionShowMore) {
             setDescriptionShowMore(false);
@@ -52,7 +53,7 @@ export default function PropertyDetailPage() {
     // Scroll to top of the page on first navigation.
     useEffect(() => {
         window.scrollTo(0, 0);
-    }, [thisPath]);
+    }, [thisPage]);
 
     // Fetch details of a property.
     useEffect(() => {
@@ -91,47 +92,51 @@ export default function PropertyDetailPage() {
 
         fetchPropDetail();
 
-    }, []);
+    }, [id]);
 
 
     // Fetch openhouse information of a property.
     useEffect(() => {
         const getOpenhouseDetail = async () => {
-            const detail = await fetchOpenhouseDetail(id);
-            let currOpenhouse = {};
+        const detail = await fetchOpenhouseDetail(id);
+		let openhouses = [];
 
-            if (detail.lenth === 0) {
-                currOpenhouse = {isInfo: false}; // No openhouse information exists.
-            }
-            else {
+			if (detail.length === 0) {
+				openhouses.push(<Openhouse key={0} details={{isInfo: false, listingId: 0}}></Openhouse>)
+			}
+			else {
 
-                for (let i = 0; i < detail.length; i++) {
-                    const status = detail[i].OpenHouseStatus;
-                    const type = detail[i].OpenHouseType;
-                    const startTime = detail[i].OpenHouseStartTime ? new Date(detail[i].OpenHouseStartTime).toLocaleTimeString('en-US', {timeStyle: 'short'}) : 'N/A';
-                    const endTime = detail[i].OpenHouseEndTime ? new Date(detail[i].OpenHouseEndTime).toLocaleTimeString('en-US', {timeStyle: 'short'}) : 'N/A';
-                    const date = detail[i].OpenHouseDate ? new Date(detail[i].OpenHouseDate).toLocaleDateString('en-US') : 'N/A'; 
-                    const agentFirstName = detail[i].ShowingAgentFirstName ? detail[i].ShowingAgentFirstName : 'N/A';
-                    const agentLastName = detail[i].ShowingAgentLastName ? detail[i].ShowingAgentLastName : 'N/A';
+				for (let i = 0; i < detail.length; i++) {
+					const listingId = detail[i].ListingId;
+					const status = detail[i].OpenHouseStatus;
+					const type = detail[i].OpenHouseType;
+					const startTime = detail[i].OpenHouseStartTime ? new Date(detail[i].OpenHouseStartTime).toLocaleTimeString('en-US', {timeStyle: 'short'}) : 'N/A';
+					const endTime = detail[i].OpenHouseEndTime ? new Date(detail[i].OpenHouseEndTime).toLocaleTimeString('en-US', {timeStyle: 'short'}) : 'N/A';
+					const date = detail[i].OpenHouseDate ? new Date(detail[i].OpenHouseDate).toLocaleDateString('en-US') : 'N/A'; 
+					const agentFirstName = detail[i].ShowingAgentFirstName ? detail[i].ShowingAgentFirstName : 'N/A';
+					const agentLastName = detail[i].ShowingAgentLastName ? detail[i].ShowingAgentLastName : 'N/A';
 
-                    currOpenhouse = {
-                        isInfo: true,
-                        status: status, 
-                        type: type, 
-                        startTime: startTime, 
-                        endTime: endTime,
-                        date: date,
-                        agentFirstName: agentFirstName,
-                        agentLastName: agentLastName
-                    }
-                }
+					let currOpenhouse = {
+						isInfo: true,
+						listingId: listingId,
+						status: status, 
+						type: type, 
+						startTime: startTime, 
+						endTime: endTime,
+						date: date,
+						agentFirstName: agentFirstName,
+						agentLastName: agentLastName
+					}
 
-                setOpenhouseDetails(...openhouseDetails, <Openhouse details={currOpenhouse}></Openhouse>);
-            }
-        }
+					openhouses.push(<Openhouse key={currOpenhouse.listingId} details={currOpenhouse}></Openhouse>)
+				}
+			}
+
+			setOpenhouseDetails(openhouses);
+		}
 
         getOpenhouseDetail();
-    }, []);
+	}, [id]);
 
     // Determine if description of property is long.
     useEffect(() => {

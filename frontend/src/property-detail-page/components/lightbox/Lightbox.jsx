@@ -23,7 +23,7 @@ export function Lightbox({ photos, display, currentPhoto, maxStripPhotos, startS
     // To handle any photos that are still loading.
     function handleLoadingPhoto(target) {
         setPhotoIsLoading(photoIsLoading.map((value, index) => {
-            value = index === target ? false : value;
+            index === target ? false : value;
         }));
     }
     
