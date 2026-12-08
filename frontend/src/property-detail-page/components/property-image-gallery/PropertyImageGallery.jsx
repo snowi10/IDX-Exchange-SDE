@@ -15,14 +15,13 @@ export function PropertyImageGallery({ photos }) {
     const [photoIsLoading, setPhotoIsLoading] = useState(new Array(maxGalleryPhotos).fill(true));
     const [currLightboxPhoto, setCurrLightboxPhoto] = useState(0);
     const [lightboxState, setLightboxState] = useState(false);
-    let mainPhoto = '';
     let photoStrip = [];
     let startLightboxPhoto;
 
     // Handle photos that are loading.
     function handleLoadingPhoto(target) {
         setPhotoIsLoading(photoIsLoading.map((value, index) => {
-            value = index === target ? false : value;
+            index === target ? false : value;
         }));
     }
 
@@ -82,13 +81,13 @@ export function PropertyImageGallery({ photos }) {
     }
 
     // Replace the main photo if it is still loading.
-    mainPhoto = photoIsLoading[mainPhotoNum] ? loading : photos[mainPhotoNum];
+    let mainPhoto = photoIsLoading[mainPhotoNum] ? loading : photos[mainPhotoNum];
 
     // Only show the main photo for a property with only one photo.
     if (photos.length === 1) {
         return (
             <>
-                <div id={styles.gallery_body} onClick={() => handleOutsideClick()}>
+                <div id={styles.gallery_body} onClick={() => handleOnBackgroundClick()}>
                     <div className={styles.photo_gallery}>
                         <img className={styles.main_photo} src={mainPhoto} onClick={(e) => handlePhotoClick(e, mainPhotoNum)} onLoad={() => handleLoadingPhoto()}></img>
                     </div> 
