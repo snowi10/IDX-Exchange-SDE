@@ -1,9 +1,9 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef } from 'react';
 import styles from '../../PropertyDetailPage.module.css';
 
 /**
  * The component to display openhouse information of a property. 
- * @param {object} details - Keys representing openhouse details and their values.
+ * @param {object} details - The values of the openhouse details of a property.
  */
 export function Openhouse({ details }) {
     const [openhouseShowMore, setOpenhouseShowMore] = useState(false);
@@ -28,14 +28,7 @@ export function Openhouse({ details }) {
     if (!details.isInfo) {
         return;
     }
-
-    // Adjust 'Show more' button according to window size.
-    useEffect(() => {
-        if (openhouseText.current.clientHeight < openhouseText.current.scrollHeight) {
-            console.log(true);
-        }
-    }, []);
-
+    
     // Handle empty showing agent names. 
     if (details.agentFirstName === 'N/A' || details.agentLastName === 'N/A') {
         agentName = 'N/A';

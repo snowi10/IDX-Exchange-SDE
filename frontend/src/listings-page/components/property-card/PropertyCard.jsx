@@ -90,7 +90,7 @@ export function PropertyCard({ id, photos, price, address, zip, city, state, bed
             <PropertyImageCarousel style={placeholder} photo={loading_photo} currentPhoto={photos === 'Photo Unavailable' ? 0 : currentPhoto + 1} totalPhotos={photos === 'Photo Unavailable' ? 0 : photos.length} onPrevPhotoClick={handlePrevPhotoClick} onNextPhotoClick={handleNextPhotoClick} />
             <div className={styles.description_container}>
                 <p id={styles.price}>${price}</p>
-                <p id={styles.main_features}><b>Beds</b>: {beds} | <b>Baths</b>: {baths} | <b>Sqft</b>: {sqft}</p>
+                <p id={styles.main_features}><b>Beds:</b> {beds} | <b>Baths:</b> {baths} | <b>Sqft:</b> {sqft}</p>
                 <p id={styles.address}>{fullAddress}</p>
             </div>
         </div>
