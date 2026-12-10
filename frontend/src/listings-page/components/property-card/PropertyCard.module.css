@@ -50,19 +50,7 @@
 }
 
 .photo_button_disabled {
-    position: absolute;
-    object-fit: contain;
-    top: 50%;
-    width: 10%;
-    height: 30px;
-    font-weight: bold;
-    border: none;
-    border-radius: 100%;
-    opacity: 50%;
-}
-
-.photo_button_disabled:hover {
-    cursor: not-allowed;
+	display: none; 
 }
 
 #next_button {
