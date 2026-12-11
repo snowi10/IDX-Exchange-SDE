@@ -1,0 +1,36 @@
+#card {
+	background-color: white;	
+	border-radius: 15px;
+	padding: 20px;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+}
+
+#section_header {
+	margin-left: 5px;
+}
+
+#details {
+	overflow: hidden;
+	max-height: 100px;
+}
+
+#details p {
+	margin: 0px;
+}
+
+#show_more {
+	margin-top: 3px;
+    height: 30%;
+    color: black;
+    background-color: lightgray;
+    border: 1px solid  black ;
+    border-radius: 15px;
+    font-family: 'CharisSil';
+    font-size: 01em;
+    overflow: hidden; 
+}
+
+#show_more:hover {
+    background-color: grey;
+    cursor: pointer; 
+}

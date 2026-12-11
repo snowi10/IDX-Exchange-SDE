@@ -1,11 +1,12 @@
 import { useParams, useLocation } from 'react-router';
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { fetchPropertyDetail, fetchOpenhouseDetail } from '../api/client';
 import { createFullAddress } from '../common/createFullAddress.js';
 import { PropertyImageGallery } from './components/property-image-gallery/PropertyImageGallery.jsx';
 import { Openhouse } from './components/openhouse/Openhouse.jsx';
 import { PropertyMap } from './components/property-map/PropertyMap.jsx';
+import { DetailSection } from './components/detail-section/DetailSection.jsx';
 import { errorBoundaryMessage } from '../common/errorBoundaryMessage.jsx';
 import styles from './PropertyDetailPage.module.css';
 
@@ -14,42 +15,11 @@ export default function PropertyDetailPage() {
     const [propDetails, setPropDetails] = useState({})
     const [photoGallery, setPhotoGallery] = useState([]);
     const [openhouseDetails, setOpenhouseDetails] = useState([]);
-    const [descriptionIsOverflowing, setDescriptionIsOverflowing] = useState(false);
-    const [descriptionShowMore, setDescriptionShowMore] = useState(false);
+	const [detailSections, setDetailSections] = useState([]);
 
     const { id } = useParams();
     const thisPage = useLocation();
-    const descriptionText = useRef(null);
 
-    let descriptionShowText = '';
-    let descriptionDisplay = {};
-    let descriptionEllipsisDisplay;
-    let descriptionShowMoreDisplay = {};
-    let breakDisplay;
-
-    // Add 'Show more' button for long property description.
-    if (descriptionIsOverflowing) {
-        descriptionShowText = descriptionShowMore ? 'Show less' : 'Show more';
-        breakDisplay = !descriptionShowMore ? {display: 'none'} : {};
-        descriptionDisplay = descriptionShowMore ? {maxHeight: '100%'} : {};
-        descriptionEllipsisDisplay = descriptionShowMore ? {display: 'none'} : {display: 'block'};
-    }
-    else {
-        descriptionEllipsisDisplay = {display: 'none'};
-        descriptionShowMoreDisplay = {display: 'none'};
-        breakDisplay = {display: 'none'};
-    }
-
-    // Handle showing more of the description of a property.
-    function handleOnShowClick() {
-        if (descriptionShowMore) {
-            setDescriptionShowMore(false);
-        }
-        else {
-            setDescriptionShowMore(true);
-        }
-    }
-    
     // Scroll to top of the page on first navigation.
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -58,7 +28,11 @@ export default function PropertyDetailPage() {
     // Fetch details of a property.
     useEffect(() => {
         const fetchPropDetail = async () => {
+			const header = 'Hear More';
             const detail = await fetchPropertyDetail(id);
+			const sections = [];
+
+
             const photos = detail.L_Photos ? JSON.parse(detail.L_Photos) : 'Photo Unavailable';
             const price = detail.L_SystemPrice ? parseInt(detail.L_SystemPrice).toLocaleString('en-us') : 'N/A';
             const address = detail.L_Address;
@@ -88,6 +62,12 @@ export default function PropertyDetailPage() {
                 json: JSON.stringify(detail)});
             
             setPhotoGallery(photos === 'Photo Unavailable' ? [] : photos);
+
+			if (description) {
+				sections.push(<DetailSection key={header} header={header} details={description}></DetailSection>)
+			}
+			
+			setDetailSections(sections);
         }
 
         fetchPropDetail();
@@ -138,43 +118,24 @@ export default function PropertyDetailPage() {
         getOpenhouseDetail();
 	}, [id]);
 
-    // Determine if description of property is long.
-    useEffect(() => {
-        function checkIsOverflowing() {
-            if ((descriptionText.current).clientHeight < (descriptionText.current).scrollHeight) {
-                setDescriptionIsOverflowing(true);
-            }
-            else {
-                setDescriptionIsOverflowing(false);
-            }
-        }
-
-        // Adjust 'Show more' button when resizing window.
-        window.addEventListener('resize', checkIsOverflowing);
-        checkIsOverflowing();
-        return () => window.removeEventListener('resize', checkIsOverflowing);
-
-    }, [propDetails]);
 
     return (
     <ErrorBoundary fallback={errorBoundaryMessage()}>
         <PropertyImageGallery photos={photoGallery} />
         <div id={styles.detail_body}>
-            <div>
-                <h1 className={styles.main}><b>${propDetails.price}</b></h1>
-                <h1 className={styles.main} id={styles.sub}><b>Beds:</b> {propDetails.beds} | <b>Baths:</b> {propDetails.baths} | <b>Sqft:</b> {propDetails.sqft}<br></br></h1>
-                <h2 id={styles.address}>{propDetails.address}</h2>
-                <h3><b>Features:</b></h3>
-                <p>Year built: {propDetails.year}</p>
-                <h3><b>Description:</b><br></br></h3>
-                <div id={styles.description} style={descriptionDisplay} ref={descriptionText}>
-                    <p className={styles.description_body}>{propDetails.description}</p>
-                </div>
-                <p style={descriptionEllipsisDisplay}>...</p>
-                <br style={breakDisplay}></br>
-                <button className={styles.show_more} type='button' style={descriptionShowMoreDisplay} onClick={() => handleOnShowClick()}>{descriptionShowText}</button>
-            </div>
-            {openhouseDetails}
+			<div id={styles.header}>
+				<div id={styles.sub_header_div}>
+					<div id={styles.price_div}>
+						<h1  className={styles.sub_header}><b>${propDetails.price}</b></h1>
+					</div>
+					<div id={styles.main_feat_div}>
+						<h1 id={styles.main_feat} className={styles.sub_header}><b>Beds:</b> {propDetails.beds} | <b>Baths:</b> {propDetails.baths} | <b>Sqft:</b> {propDetails.sqft}<br></br></h1>
+					</div>
+				</div>
+				<h2 id={styles.address}>{propDetails.address}</h2>
+			</div>
+			{detailSections}
+			{openhouseDetails}
             <hr></hr>
             <PropertyMap latitude={propDetails.latitude} longitude={propDetails.longitude} />
         </div>
