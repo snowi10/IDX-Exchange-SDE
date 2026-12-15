@@ -18,21 +18,42 @@ hr {
     margin: 15px;
 }
 
-.main {
+#header {
+	border-radius: 15px;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+	padding: 20px;
+	background-color: white;
+}
+
+#sub_header_div {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+}
+
+#price_div {
+	padding-right: 60px; 
+}
+
+.sub_header {
     margin-top: 0;
     margin-bottom: 0;
     font-weight: normal;
     font-size: 40px;
 }
 
-#sub {
-    font-size: clamp(25px, 4vw, 35px);
+.main_feat_div {
+	margin-left: auto;
+}
+
+#main_feat {
+	font-size: clamp(20px, 4vw, 30px);
 }
 
 #address {
     margin-top: 0;
     font-weight: normal;
-    font-size: clamp(25px, 4vw, 35px);
+	font-size: 25px;
 }
 
 #description {

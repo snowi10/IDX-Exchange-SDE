@@ -28,7 +28,10 @@ export function Lightbox({ photos, display, currentPhoto, maxStripPhotos, startS
     }
     
     // Specify whether to display the lightbox or not.
-    setDisplay = display ? {} : {display: 'none'};
+    setDisplay = display ? {} : { display: 'none' };
+
+	// Specify whether to display the previous and next buttons if there are photos to scroll through. 
+	const buttonDisplay = photos.length === 1 ? { display: 'none' } : {}  
 
     // Disable the previous and next buttons if there are no more photos to see.
     const prevButtonStyle = currentPhoto === 0 ? styles.prev_button_disabled : styles.prev_button;
@@ -55,8 +58,8 @@ export function Lightbox({ photos, display, currentPhoto, maxStripPhotos, startS
             <div id={styles.current_photo}>
                 <img src={photos[currentPhoto]}></img>
             </div>
-            <button id={prevButtonStyle} type="button" onClick={(e) => handleOnPrevClick(e)}>{'<'}</button>
-            <button id={nextButtonStyle} type="button" onClick={(e) => handleOnNextClick(e)}>{'>'}</button>
+            <button id={prevButtonStyle} type="button" style={buttonDisplay} onClick={(e) => handleOnPrevClick(e)}>{'<'}</button>
+            <button id={nextButtonStyle} type="button" style={buttonDisplay} onClick={(e) => handleOnNextClick(e)}>{'>'}</button>
             <div id={styles.lightbox_strip}>
                 {strip}
             </div>

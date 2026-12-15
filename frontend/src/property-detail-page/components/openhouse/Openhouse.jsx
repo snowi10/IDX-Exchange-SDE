@@ -11,8 +11,8 @@ export function Openhouse({ details }) {
     let agentName;
 
     let openhouseShowText = openhouseShowMore ? 'Show less' : 'Show more';
-    let openhouseEllipsis = openhouseShowMore ? {display: 'none'} : {};
-    let openhouseDetailStyle = openhouseShowMore ? {maxHeight: '100%'} : {maxHeight: '120px'};
+    let openhouseEllipsis = openhouseShowMore ? { display: 'none' } : { display: 'inline' };
+    let openhouseDetailStyle = openhouseShowMore ? { maxHeight: '100%' } : { maxHeight: '120px' };
     
     // Handle clicking on the 'Show more' button.
     function handleOnShowClick() {
@@ -39,18 +39,18 @@ export function Openhouse({ details }) {
 
     return (
         <>
+            <h1><b>Openhouse</b></h1>
             <hr></hr>
             <div id={styles.openhouse_detail} ref={openhouseText} style={openhouseDetailStyle}>
-                <h1><b>Openhouse:</b></h1>
                 <h3><b>Status:</b> {details.status}</h3>
                 <h3><b>Type:</b> {details.type}</h3>
                 <h3><b>Date:</b> {details.date}</h3>
                 <h3><b>Start Time:</b> {details.startTime}</h3>
                 <h3><b>End Time:</b> {details.endTime}</h3>
                 <h3><b>Showing Agent:</b> {agentName}</h3>
-                <br></br>
+				<br></br>
             </div>
-            <p style={openhouseEllipsis}>...</p>
+            <p style={openhouseEllipsis}>... </p>
             <button className={styles.show_more} type='button' onClick={() => handleOnShowClick()}>{openhouseShowText}</button>
         </>
        );
