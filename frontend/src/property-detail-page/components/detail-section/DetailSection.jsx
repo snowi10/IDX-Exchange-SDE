@@ -49,10 +49,15 @@ export function DetailSection({ header, details }) {
             }
         }
 
-        // Adjust 'Show more' button when resizing window.
+        // Adjust 'Show more' button when resizing or reloading window.
         window.addEventListener('resize', checkIsOverflowing);
+		window.addEventListener('load', checkIsOverflowing);
         checkIsOverflowing();
-        return () => window.removeEventListener('resize', checkIsOverflowing);
+
+		return () => {
+			window.removeEventListener('resize', checkIsOverflowing);
+			window.removeEventListener('load', checkIsOverflowing);
+		}
 
     }, [details]);
 
@@ -65,9 +70,7 @@ export function DetailSection({ header, details }) {
 		<>
 		<h1 id={styles.section_header}><b>{header}</b></h1>
 		<div id={styles.card}>
-			<div id={styles.details} style={display} ref={sectionText}>
-				<p>{details}</p>
-			</div>
+			<div id={styles.details} style={display} ref={sectionText}>{details}</div>
 				<p style={ellipsisDisplay}>... </p>
 				<button id={styles.show_more} type="button" style={showMoreDisplay} onClick={() => handleOnShowClick()}>{showText}</button>
 		</div>
