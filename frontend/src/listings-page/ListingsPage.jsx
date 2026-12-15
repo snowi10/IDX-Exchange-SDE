@@ -323,9 +323,9 @@ function createPropertyCards(propertyData) {
         const city = result.L_City;
         const zip = result.L_Zip;
         const state = result.L_State;
-        const beds = result.L_Keyword2? parseInt(result.L_Keyword2) : 'N/A';
-        const baths = result.LM_Dec_3 ? parseInt(result.LM_Dec_3) : 'N/A';
-        const sqft = result.LM_Int2_3 ? parseInt(result.LM_Int2_3) : 'N/A';
+        const beds = result.L_Keyword2 || parseInt(result.L_Keyword2) === 0 ? parseInt(result.L_Keyword2) : 'N/A';
+        const baths = result.LM_Dec_3 || parseInt(result.LM_Dec_3) === 0 ? parseInt(result.LM_Dec_3) : 'N/A';
+        const sqft = result.LM_Int2_3 || parseInt(result.LM_Int2_3) === 0 ? parseInt(result.LM_Int2_3) : 'N/A';
 
         updatedProperties.push(<PropertyCard 
             key={id}
