@@ -10,7 +10,17 @@ export function DetailSection({ header, details }) {
 	let showText = '';
     let display = {};
     let ellipsisDisplay = { display: 'none' };
+	let cardDisplay = {};
     let showMoreDisplay = {};
+
+	if (header === 'Hear More' ) {
+		cardDisplay = {  
+			padding: '20px',
+			border: 'solid black 1px',
+			'background-color': 'white',	
+			'border-radius': '15px',
+		};
+	}
 
     // Add 'Show more' button for long sections.
     if (sectionIsOverflowing) {
@@ -70,7 +80,8 @@ export function DetailSection({ header, details }) {
 	return (
 		<>
 		<h1 id={styles.section_header}><b>{header}</b></h1>
-		<div id={styles.card}>
+		<hr></hr>
+		<div id={styles.card} style={cardDisplay}>
 			<div id={styles.details} style={display} ref={sectionText}>{details}</div>
 			<p style={ellipsisDisplay}>... </p>
 			<button id={styles.show_more} type="button" style={showMoreDisplay} onClick={() => handleOnShowClick()}>{showText}</button>
