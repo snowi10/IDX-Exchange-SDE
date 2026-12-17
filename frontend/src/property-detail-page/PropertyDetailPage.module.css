@@ -80,8 +80,3 @@ hr {
     background-color: grey;
     cursor: pointer; 
 }
-
-#openhouse_detail {
-    max-height: 200px;
-    overflow: hidden;
-}
