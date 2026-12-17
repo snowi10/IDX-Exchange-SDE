@@ -55,15 +55,15 @@ export default function PropertyDetailPage() {
 				bathrooms: parseInt(details.LM_Dec_3),
 				halfBathrooms: parseInt(details.BathroomsHalf),
 				roomTypes: details.RoomType,
-				garage: yesOrNo(parseInt(details.GarageYN)),
-				attachedGarage: yesOrNo(parseInt(details.AttachedGarageYN)),
+				garage: yesOrNo(details.GarageYN),
+				attachedGarage: yesOrNo(details.AttachedGarageYN),
 				garageCapacity: parseInt(details.L_Keyword5),
-				privatePool: yesOrNo(parseInt(details.PoolPrivateYN)),
+				privatePool: yesOrNo(details.PoolPrivateYN),
 				heating: details.Heating,
 				cooling: details.Cooling,
-				fireplace: yesOrNo(parseInt(details.FireplaceYN)),
+				fireplace: yesOrNo(details.FireplaceYN),
 				fireplaceFeatures: details.FireplaceFeatures,
-				attachedProperty: yesOrNo(parseInt(details.PropertyAttachedYN)),
+				attachedProperty: yesOrNo(details.PropertyAttachedYN),
 				appliances: details.Appliances,
 				interiorFeatures: details.InteriorFeatures,
 				patioAndPorchFeatures: details.PatioAndPorchFeatures,
@@ -76,16 +76,19 @@ export default function PropertyDetailPage() {
 			
 			// 'Facts' section.
 			const facts = {
+				yearBuilt: parseInt(details.YearBuilt),
 				occupantType: details.OccupantType,
 				buildingType: details.L_Type_,
 				levels: details.L_Keyword7,
-				yearBuilt: parseInt(details.YearBuilt),
 				totalStories: parseInt(details.StoriesTotal),
+				entryLocation: details.EntryLocation,
 				openParkingSpaces: parseInt(details.OpenParkingSpaces),
 				lotSize: details.LotSizeSquareFeet ? `${details.LotSizeSquareFeet} sqft` : '',
+				commonWalls: details.CommonWalls,
 				waterSource: details.WaterSource,
-				hoa: yesOrNo(parseInt(details.AssociationYN)),
-				hoaAmenities: details.AssociationAmenities
+				hoa: yesOrNo(details.AssociationYN),
+				hoaAmenities: details.AssociationAmenities,
+				disclosures: details.Disclosures
 			};
 			sections.push(createDetailSection(facts, 'Facts'));
 			
@@ -95,8 +98,8 @@ export default function PropertyDetailPage() {
 				flooring: details.Flooring,
 				fencing: details.Fencing,
 				roof: details.Roof,
-				humanModified: yesOrNo(parseInt(details.HumanModifiedYN)),
-				newConstruction: yesOrNo(parseInt(details.NewConstructionYN))
+				humanModified: yesOrNo(details.HumanModifiedYN),
+				newConstruction: yesOrNo(details.NewConstructionYN)
 			};
 			sections.push(createDetailSection(construction, 'Construction'));
 						
@@ -105,17 +108,17 @@ export default function PropertyDetailPage() {
 				subdivision: details.LM_char10_70,
 				communityFeatures: details.CommunityFeatures,
 				highSchoolDistrict: details.HighSchoolDistrict,
-				seniorCommunity: yesOrNo(parseInt(details.SeniorCommunityYN))
+				seniorCommunity: yesOrNo(details.SeniorCommunityYN)
 			};
 			sections.push(createDetailSection(community, 'Community'));
 
 			// 'Finance' section.
 			const finance = {
 				previousListPrice: details.PreviousListPrice ? `$${parseInt(details.PreviousListPrice).toLocaleString('en-US')}` : '',
-//        const price = result.L_SystemPrice ? parseInt(result.L_SystemPrice).toLocaleString('en-US') : 'N/A';
-				landLease: yesOrNo(parseInt(details.LandLeaseYN)),
-				associationFee: details.AssociationFee ? `$${details.AssociationFee}` : '',
-				associationFeeFrequency: details.AssociationFeeFrequency
+				listingTerms: details.ListingTerms,
+				landLease: yesOrNo(details.LandLeaseYN),
+				hoaFee: details.AssociationFee ? `$${parseInt(details.AssociationFee).toLocaleString('en-US')}` : '',
+				hoaFeeFrequency: details.AssociationFeeFrequency
 			}
 			sections.push(createDetailSection(finance, 'Finance'));
 
@@ -214,42 +217,52 @@ function createHearMoreSection(details) {
 }
 
 function createDetailSection(details, header) {
-	const featuresList = [];
+	const detailList = [];
 
 	Object.entries(details).forEach(([key, value]) => {
 		if (value || value === 0) {
 			const normalizedKey = normalizeString(key.toString(), 'key');
 			const normalizedValue = normalizeString(value.toString(), 'value');
 			
-			featuresList.push(<p key={key}><b>{normalizedKey}:</b> {normalizedValue}</p>);
+			detailList.push(<div key={key}><p><b>{normalizedKey}:</b> {normalizedValue}</p></div>);
 		}
 	});
 
-	if (featuresList.length > 0) {
-		return <DetailSection key={header} header={header} details={featuresList}></DetailSection>
+	if (detailList.length > 0) {
+		return <DetailSection key={header} header={header} details={detailList}></DetailSection>
 	}
 }
 
 function yesOrNo(value) {
+	value = parseInt(value);
+
 	if (isNaN(value)) {
 		return;
 	}
-	if (Boolean(value)) {
+	if (value) {
 		return 'Yes';
 	}	
-	if (!Boolean(value)) {
+	if (!value) {
 		return 'No';
 	}
 }
 
 function normalizeString(string, type) {
 
-	// Add spaces.
+	// Add spaces between words.
 	let normalizedString = string.replace(/([a-z])([A-Z])/g, '$1 $2'); 
 	normalizedString = normalizedString.replace(/([a-z])([0-9])/g, '$1 $2'); 
 	normalizedString = normalizedString.replace(/([0-9])([A-Z])/g, '$1 $2'); 
-	normalizedString = normalizedString.replace(/([a-z])(,)([A-Z])/g, '$1$2 $3'); 
+
+	// Add spaces after commas.
 	normalizedString = normalizedString.replace(/([A-Z])(,)([a-z])/g, '$1$2 $3'); 
+	normalizedString = normalizedString.replace(/([a-z])(,)([A-Z])/g, '$1$2 $3'); 
+	normalizedString = normalizedString.replace(/([A-Z])(,)([A-Z])/g, '$1$2 $3'); 
+	normalizedString = normalizedString.replace(/([a-z])(,)([a-z])/g, '$1$2 $3'); 
+	normalizedString = normalizedString.replace(/([0-9])(,)([a-z])/g, '$1$2 $3'); 
+	normalizedString = normalizedString.replace(/([0-9])(,)([A-Z])/g, '$1$2 $3'); 
+	normalizedString = normalizedString.replace(/([A-Z])(,)([0-9])/g, '$1$2 $3'); 
+	normalizedString = normalizedString.replace(/([a-z])(,)([0-9])/g, '$1$2 $3'); 
 
 	if (type === 'key') {
 		// Capitalize first word and uncapitalize all other words.

@@ -10,8 +10,17 @@
 }
 
 #details {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
 	overflow: hidden;
 	max-height: 100px;
+}
+
+#details div {
+	border: solid black 1px;
+	border-radius: 15px;
+	padding: 5px;
 }
 
 #details p {
