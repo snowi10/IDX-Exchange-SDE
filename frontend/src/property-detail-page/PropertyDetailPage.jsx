@@ -142,7 +142,7 @@ export default function PropertyDetailPage() {
 		let openhouses = [];
 
 			if (details.length === 0) {
-				openhouses.push(<Openhouse key={0} details={{isInfo: false, listingId: 0}}></Openhouse>)
+				return;
 			}
 			else {
 
@@ -150,29 +150,40 @@ export default function PropertyDetailPage() {
 					const listingId = details[i].ListingId;
 					const status = details[i].OpenHouseStatus;
 					const type = details[i].OpenHouseType;
+					const date = details[i].OpenHouseDate ? new Date(details[i].OpenHouseDate).toLocaleDateString('en-US') : 'N/A'; 
 					const startTime = details[i].OpenHouseStartTime ? new Date(details[i].OpenHouseStartTime).toLocaleTimeString('en-US', {timeStyle: 'short'}) : 'N/A';
 					const endTime = details[i].OpenHouseEndTime ? new Date(details[i].OpenHouseEndTime).toLocaleTimeString('en-US', {timeStyle: 'short'}) : 'N/A';
-					const date = details[i].OpenHouseDate ? new Date(details[i].OpenHouseDate).toLocaleDateString('en-US') : 'N/A'; 
-					const agentFirstName = details[i].ShowingAgentFirstName ? details[i].ShowingAgentFirstName : 'N/A';
-					const agentLastName = details[i].ShowingAgentLastName ? details[i].ShowingAgentLastName : 'N/A';
+					const agentFirstName = details[i].ShowingAgentFirstName ? details[i].ShowingAgentFirstName : '';
+					const agentLastName = details[i].ShowingAgentLastName ? details[i].ShowingAgentLastName : '';
+					let agentFullName;
 
-					let currOpenhouse = {
-						isInfo: true,
-						listingId: listingId,
-						status: status, 
-						type: type, 
-						startTime: startTime, 
-						endTime: endTime,
-						date: date,
-						agentFirstName: agentFirstName,
-						agentLastName: agentLastName
+					if (!agentFirstName && !agentLastName) {
+						agentFullName = 'N/A'; 
 					}
-
-					openhouses.push(<Openhouse key={currOpenhouse.listingId} details={currOpenhouse}></Openhouse>)
+					else if (agentFirstName && agentLastName) {
+						agentFullName = `${agentFirstName} ${agentLastName}`; 
+					}
+					else if (agentFirstName) {
+						agentFullName = agentFirstName;
+					}
+					else {
+						agentFullName = agentLastName;
+					}
+					
+					openhouses.push(
+						<div key={listingId}>
+							<p><b>Status:</b> {status}</p>
+							<p><b>Type:</b> {type}</p>
+							<p><b>Date:</b> {date}</p>
+							<p><b>Start Time:</b> {startTime}</p>
+							<p><b>End Time:</b> {endTime}</p>
+							<p><b>Showing Agent:</b> {agentFullName}</p>
+						</div>
+					);
 				}
 			}
 
-			setOpenhouseDetails(openhouses);
+			setOpenhouseDetails(<Openhouse details={openhouses}></Openhouse>);
 		}
 
         getOpenhouseDetail();
@@ -186,7 +197,6 @@ export default function PropertyDetailPage() {
 			{mainDetailSection}	
 			{detailSections}
 			{openhouseDetails}
-            <hr></hr>
             <PropertyMap latitude={coordinates.latitude} longitude={coordinates.longitude} />
         </div> 
     </ErrorBoundary>);
