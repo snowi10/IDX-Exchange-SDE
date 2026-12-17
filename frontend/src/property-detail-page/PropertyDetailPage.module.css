@@ -31,15 +31,15 @@ hr {
 	justify-content: space-between;
 }
 
-#price_div {
-	padding-right: 60px; 
-}
-
 .sub_header {
     margin-top: 0;
     margin-bottom: 0;
     font-weight: normal;
     font-size: 40px;
+}
+
+#price_div {
+	padding-right: 60px; 
 }
 
 .main_feat_div {
