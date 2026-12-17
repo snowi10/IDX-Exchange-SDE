@@ -1,14 +1,15 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useLayoutEffect, useRef } from 'react';
 import styles from './DetailSection.module.css';
 
+// TODO: fix 'show more' button when resizing
 export function DetailSection({ header, details }) {
     const [sectionIsOverflowing, setSectionIsOverflowing] = useState(false);
     const [showMore, setShowMore] = useState(false);
     const sectionText = useRef(null);
-
-    let showText = '';
+	
+	let showText = '';
     let display = {};
-    let ellipsisDisplay;
+    let ellipsisDisplay = { display: 'none' };
     let showMoreDisplay = {};
 
     // Add 'Show more' button for long sections.
@@ -16,20 +17,21 @@ export function DetailSection({ header, details }) {
 		switch (showMore) {
 			case true:
 				showText = 'Show less';
-				display = {maxHeight: '100%'};
-				ellipsisDisplay = {display: 'none'};
+				display = { maxHeight: '100%' };
 			break;
 
 			case false:
 				showText = 'Show more';
 				display = {};
-				ellipsisDisplay = {display: 'inline'};
+				if (header === 'Hear More') {
+					ellipsisDisplay = { display: 'inline' };
+				}
 			break;
 		}
     }
     else {
-        ellipsisDisplay = {display: 'none'};
-        showMoreDisplay = {display: 'none'};
+        ellipsisDisplay = { display: 'none' };
+        showMoreDisplay = { display: 'none' };
     }
 
 	// Handle showing more of the details.
@@ -38,17 +40,16 @@ export function DetailSection({ header, details }) {
     }
 
     // Determine if section is long.
-    useEffect(() => {
+    useLayoutEffect(() => {
         function checkIsOverflowing() {
-            if ((sectionText.current).clientHeight < 
-				(sectionText.current).scrollHeight) {
+            if ((sectionText.current).clientHeight < (sectionText.current).scrollHeight) {
                 setSectionIsOverflowing(true);
             }
             else {
                 setSectionIsOverflowing(false);
             }
         }
-
+		
         // Adjust 'Show more' button when resizing or reloading window.
         window.addEventListener('resize', checkIsOverflowing);
 		window.addEventListener('load', checkIsOverflowing);
@@ -59,7 +60,7 @@ export function DetailSection({ header, details }) {
 			window.removeEventListener('load', checkIsOverflowing);
 		}
 
-    }, [details]);
+    }, []);
 
 	// Do not create a section if details are empty.
 	if (!details) {
@@ -71,8 +72,8 @@ export function DetailSection({ header, details }) {
 		<h1 id={styles.section_header}><b>{header}</b></h1>
 		<div id={styles.card}>
 			<div id={styles.details} style={display} ref={sectionText}>{details}</div>
-				<p style={ellipsisDisplay}>... </p>
-				<button id={styles.show_more} type="button" style={showMoreDisplay} onClick={() => handleOnShowClick()}>{showText}</button>
+			<p style={ellipsisDisplay}>... </p>
+			<button id={styles.show_more} type="button" style={showMoreDisplay} onClick={() => handleOnShowClick()}>{showText}</button>
 		</div>
 	</>)
 }  
