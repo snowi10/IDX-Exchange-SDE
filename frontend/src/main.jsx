@@ -1,8 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from 'react-router';
-import ListingsPage from './listings-page/ListingsPage';
-import PropertyDetailPage from './property-detail-page/PropertyDetailPage';
+import ListingsPage from './pages/listings-page/ListingsPage';
+import PropertyDetailPage from './pages/property-detail-page/PropertyDetailPage';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

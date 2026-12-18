@@ -1,7 +1,7 @@
 # IDX-Exchange-SDE
 A real estate marketplace website for an internship project at IDX Exchange.
 ## Tech Stack
-- MySql
+- MySQL
 - Express.js
 - React.js
 - React Router
@@ -12,29 +12,27 @@ A real estate marketplace website for an internship project at IDX Exchange.
 - Navigation to property detail page.
 - Lightbox to show property photos.
 - Google maps embedded API to show location of property.
-## WIP 
-- Add more description in property detail page.
-- Restore history when moving back a page.
+## Known Issues 
 ## API Endpoints
 ```
 /api/properties?{params}
 ```
 - Returns a list of properties with the following optional parameters:
-    - limit
-    - offset
-    - city
-    - zip
-    - beds
-    - baths
-    - minPrice
-    - maxPrice
+    - limit (number)
+    - offset (number)
+    - city (string)
+    - zip (number)
+    - beds (number)
+    - baths (number)
+    - minPrice (number)
+    - maxPrice (number)
 ```
 /api/properties/:id
 ```
-- Returns a property with the specified ID.
+- Returns a property with the specified ID (number).
 ```
 /api/properties/:id/openhouse
 ```
-- Returns the openhouse details of a property with the specified ID.
+- Returns the openhouse details of a property with the specified ID (number).
 ## Setup
 ## Database Summary

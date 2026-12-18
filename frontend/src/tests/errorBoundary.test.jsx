@@ -1,7 +1,7 @@
 import { test, expect, describe }  from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { ErrorBoundary } from 'react-error-boundary';
-import { errorBoundaryMessage } from '../common/errorBoundaryMessage';
+import { errorBoundaryMessage } from '../util/errorBoundaryMessage';
 
 const MockError = () => {
     throw new Error('error');

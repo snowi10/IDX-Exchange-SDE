@@ -1,6 +1,6 @@
 import { test, describe, expect } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { Pagination } from '../listings-page/components/pagination/Pagination';
+import { Pagination } from '../pages/listings-page/components/pagination/Pagination';
 
 describe('Pagination', () => {
     const mockCurrentPage = 30; 

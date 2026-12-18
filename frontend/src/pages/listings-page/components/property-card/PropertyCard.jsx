@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router';
-import { createFullAddress } from '../../../common/createFullAddress.js';
+import { createFullAddress } from '../../../../util/createFullAddress.js';
 import { PropertyImageCarousel } from './PropertyImageCarousel';
-import photo_unavailable from '../../../assets/photo_unavailable.jpg';
-import loading_photo from '../../../assets/loading_photo.jpg';
+import photo_unavailable from '../../../../assets/photo_unavailable.jpg';
+import loading_photo from '../../../../assets/loading_photo.jpg';
 import styles from './PropertyCard.module.css';
 
 /**

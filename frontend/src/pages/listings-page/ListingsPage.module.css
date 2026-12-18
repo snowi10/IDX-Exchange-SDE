@@ -1,6 +1,6 @@
 @font-face {
     font-family: 'CharisSIL';
-    src: url('../assets/CharisSIL-Regular.ttf');
+    src: url('../../assets/CharisSIL-Regular.ttf');
 }
 
 body, html {

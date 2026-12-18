@@ -1,14 +1,16 @@
 import { useParams, useLocation } from 'react-router';
 import { useEffect, useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
-import { fetchPropertyDetail, fetchOpenhouseDetail } from '../api/client';
-import { createFullAddress } from '../common/createFullAddress.js';
+import { fetchPropertyDetail, fetchOpenhouseDetail } from '../../api/client';
+import { createFullAddress } from '../../util/createFullAddress.js';
+import { yesOrNo } from '../../util/yesOrNo.js';
+import { normalizeString } from '../../util/normalizeString.js';
 import { PropertyImageGallery } from './components/property-image-gallery/PropertyImageGallery.jsx';
 import { Openhouse } from './components/openhouse/Openhouse.jsx';
 import { PropertyMap } from './components/property-map/PropertyMap.jsx';
 import { DetailSection } from './components/detail-section/DetailSection.jsx';
 import { Contact } from './components/contact/Contact.jsx';
-import { errorBoundaryMessage } from '../common/errorBoundaryMessage.jsx';
+import { errorBoundaryMessage } from '../../util/errorBoundaryMessage.jsx';
 import styles from './PropertyDetailPage.module.css';
 
 /**
@@ -223,6 +225,11 @@ export default function PropertyDetailPage() {
     </ErrorBoundary>);
 }
 
+/**
+ * Create section to display the main details (price, address, beds, baths, sqft) of a property.
+ * @param {object} details - The values of the main details.
+ *
+ */
 function createMainDetailSection(details) {
 	return (
 		<div id={styles.header}>
@@ -294,54 +301,4 @@ function createDetailList(details) {
 	});
 
 	return detailList;
-}
-
-/**
- * Return 'yes' or 'no' depending on whether the value is truthy or falsy.
- * @param {number} value - The value to check for truthy or falsy.
- * @return 'Yes' for a truthy value or 'No' for a falsy value.
- */
-function yesOrNo(value) {
-	value = parseInt(value);
-
-	if (isNaN(value)) {
-		return;
-	}
-	if (value) {
-		return 'Yes';
-	}	
-	if (!value) {
-		return 'No';
-	}
-}
-
-/**
- * Normalize a string that is in camel case form.
- * @param {string} string - The string that is in camel case form.
- * @param {string} type - Either 'key' or 'value' in which 'key' is in this camelCase form and 'value' is in this CamelCase form.
- * @return the normalized string.
- */
-function normalizeString(string, type) {
-
-	// Add spaces between words.
-	let normalizedString = string.replace(/([a-z])([A-Z])/g, '$1 $2'); 
-	normalizedString = normalizedString.replace(/([a-z])([0-9])/g, '$1 $2'); 
-	normalizedString = normalizedString.replace(/([0-9])([A-Z])/g, '$1 $2'); 
-
-	// Add spaces after commas.
-	normalizedString = normalizedString.replace(/([A-Z])(,)([a-z])/g, '$1$2 $3'); 
-	normalizedString = normalizedString.replace(/([a-z])(,)([A-Z])/g, '$1$2 $3'); 
-	normalizedString = normalizedString.replace(/([A-Z])(,)([A-Z])/g, '$1$2 $3'); 
-	normalizedString = normalizedString.replace(/([a-z])(,)([a-z])/g, '$1$2 $3'); 
-	normalizedString = normalizedString.replace(/([0-9])(,)([a-z])/g, '$1$2 $3'); 
-	normalizedString = normalizedString.replace(/([0-9])(,)([A-Z])/g, '$1$2 $3'); 
-	normalizedString = normalizedString.replace(/([A-Z])(,)([0-9])/g, '$1$2 $3'); 
-	normalizedString = normalizedString.replace(/([a-z])(,)([0-9])/g, '$1$2 $3'); 
-
-	if (type === 'key') {
-		// Capitalize first word and uncapitalize all other words.
-		normalizedString = String(normalizedString).charAt(0).toUpperCase() + String(normalizedString).slice(1).toLowerCase(); 
-	}
-
-	return normalizedString;
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import styles from './Lightbox.module.css';
-import loading_photo from '../../../assets/loading_photo.jpg'; 
+import loading_photo from '../../../../assets/loading_photo.jpg'; 
 
 // TODO: Fix lightbox image borders taking up too much space. 
 /**

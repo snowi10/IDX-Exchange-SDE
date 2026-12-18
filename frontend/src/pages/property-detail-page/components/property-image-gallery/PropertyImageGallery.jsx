@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Lightbox } from '../lightbox/Lightbox';
-import photo_unavailable from '../../../assets/photo_unavailable2.jpg';
-import loading from '../../../assets/loading_photo.jpg';
+import { findLastDivisibleNum } from '../../../../util/findLastDivisibleNum';
+import photo_unavailable from '../../../../assets/photo_unavailable2.jpg';
+import loading from '../../../../assets/loading_photo.jpg';
 import styles from './PropertyImageGallery.module.css';
 
 /**
@@ -125,19 +126,4 @@ export function PropertyImageGallery({ photos, setContactDisplay }) {
             </div>
             <Lightbox photos={photos} display={lightboxState} currentPhoto={currLightboxPhoto} maxStripPhotos={maxLightboxStripPhotos} startStripPhoto={startLightboxPhoto} handleOnPrevClick={handleOnPrevClick} handleOnNextClick={handleOnNextClick} handleOnBackgroundClick={handleOnBackgroundClick} handleOnPhotoClick={handleOnLightboxPhotoClick} handleOnCurrentPhotoClick={handleOnCurrentPhotoClick} />
         </>)
-}
-
-/**
- * Find the last divisible number given the dividend and the divisor. 
- * @param {number} currNum - The number being divided (dividend).
- * @param {number} divisor - The number that is dividing (divisor).
- * @return a number that is divisible by the divisor.
- */
-function findLastDivisibleNum(currNum, divisor) {
-    // Go to the previous number while the current number is not divisible by the divisor.
-    while (currNum % divisor !== 0) {
-        currNum--;
-    }
-
-    return currNum;
 }
