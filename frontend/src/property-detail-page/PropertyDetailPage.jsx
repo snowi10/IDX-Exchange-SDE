@@ -139,7 +139,7 @@ export default function PropertyDetailPage() {
 			setContactInformation({
 				agentName: details.ListAgentFullName,
 				email: details.ListAgentEmail,
-				phone: details.LisAgentDirectPhone,
+				phone: details.ListAgentDirectPhone,
 				officePhone: details.ListAgentOfficePhone,
 				officeEmail: details.ListAgentOfficeEmail,
 				organization: details.LO1_OrganizationName,
