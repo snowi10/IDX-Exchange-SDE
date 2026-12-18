@@ -7,15 +7,21 @@ import { PropertyImageGallery } from './components/property-image-gallery/Proper
 import { Openhouse } from './components/openhouse/Openhouse.jsx';
 import { PropertyMap } from './components/property-map/PropertyMap.jsx';
 import { DetailSection } from './components/detail-section/DetailSection.jsx';
+import { Contact } from './components/contact/Contact.jsx';
 import { errorBoundaryMessage } from '../common/errorBoundaryMessage.jsx';
 import styles from './PropertyDetailPage.module.css';
 
+/**
+ * The component to display the detail page of a property.
+ */
 export default function PropertyDetailPage() {
     const [photoGallery, setPhotoGallery] = useState([]);
 	const [mainDetailSection, setMainDetailSection] = useState(<></>);
 	const [detailSections, setDetailSections] = useState([]);
 	const [coordinates, setCoordinates] = useState({ latitude: null, longitude: null });
     const [openhouseDetails, setOpenhouseDetails] = useState([]);
+	const [contactInformation, setContactInformation] = useState({});
+	const [contactDisplay, setContactDisplay] = useState({ position: 'sticky' });
 
     const { id } = useParams();
     const thisPage = useLocation();
@@ -44,9 +50,9 @@ export default function PropertyDetailPage() {
 			};
 			setMainDetailSection(createMainDetailSection(mainDetails));
 
-			// 'Hear More' section.
+			// 'Hear More' (description) section.
             const description = details.L_Remarks;
-			sections.push(createHearMoreSection(description));
+			sections.push(createDescriptionSection(description));
 
 			// 'Features' section.
 			const features = {
@@ -122,12 +128,22 @@ export default function PropertyDetailPage() {
 			}
 			sections.push(createDetailSection(finance, 'Finance'));
 
+			setDetailSections(sections);
+
 			// Openhouse section.
             const latitude = details.LMD_MP_Latitude;
             const longitude = details.LMD_MP_Longitude;
 			setCoordinates({ latitude: latitude, longitude: longitude });
-			
-			setDetailSections(sections);
+
+			// Contact section.
+			setContactInformation({
+				agentName: details.ListAgentFullName,
+				email: details.ListAgentEmail,
+				phone: details.LisAgentDirectPhone,
+				officePhone: details.ListAgentOfficePhone,
+				officeEmail: details.ListAgentOfficeEmail,
+				organization: details.LO1_OrganizationName,
+			});
         }
 
         fetchPropDetail();
@@ -192,13 +208,18 @@ export default function PropertyDetailPage() {
 
     return (
     <ErrorBoundary fallback={errorBoundaryMessage()}>
-        <PropertyImageGallery photos={photoGallery} />
+        <PropertyImageGallery photos={photoGallery} setContactDisplay={setContactDisplay}/>
         <div id={styles.detail_body}>
 			{mainDetailSection}	
-			{detailSections}
-			{openhouseDetails}
-            <PropertyMap latitude={coordinates.latitude} longitude={coordinates.longitude} />
-        </div> 
+			<div id={styles.sub_detail_body}>
+				<div>
+					{detailSections}
+					{openhouseDetails}
+					<PropertyMap latitude={coordinates.latitude} longitude={coordinates.longitude} />
+				</div>
+				<div id={styles.contact_section} style={contactDisplay}>{createContactSection(contactInformation, contactDisplay)}</div>
+			</div>
+		</div> 
     </ErrorBoundary>);
 }
 
@@ -218,15 +239,49 @@ function createMainDetailSection(details) {
 	);
 }
 
-function createHearMoreSection(details) {
+/**
+ * Create the description section of a property.
+ * @param {string} description - The paragraph of the description.
+ * @return the DetailSection component.
+ */
+function createDescriptionSection(description) {
 	const header = 'Hear More';
 
-	if (details) {
-		return <DetailSection key={header} header={header} details={<p>{details}</p>}></DetailSection>	
+	if (description) {
+		return <DetailSection key={header} header={header} details={<p>{description}</p>}></DetailSection>	
 	}
 }
 
+/**
+ * Create a section for displaying details of a property.
+ * @param {object} details - The values of the details.
+ * @param {string} header - The heading that the details fall under.
+ * @return the DetailSection component.
+ */
 function createDetailSection(details, header) {
+	const detailList = createDetailList(details);
+	if (detailList.length > 0) {
+		return <DetailSection key={header} header={header} details={detailList}></DetailSection>
+	}
+}
+
+/**
+ * Create the section for displaying the contact information for a property.
+ * @param {object} - The values of the contact information.
+ * @param {object} - To specify whether the contact information will be stuck to the screen or not.
+ * @return the Contact component.
+ */
+function createContactSection(details, display) {
+	const detailList = createDetailList(details);
+	return <Contact details={detailList} display={display}></Contact>
+}
+
+/**
+ * Create a list <div>'s containing the detail of a property using key-value pairs.
+ * @param {object} details - The keys and values of the details that will be in the <div>. 
+ * @return the list of <div>'s containg the property details.
+ */
+function createDetailList(details) {
 	const detailList = [];
 
 	Object.entries(details).forEach(([key, value]) => {
@@ -238,11 +293,14 @@ function createDetailSection(details, header) {
 		}
 	});
 
-	if (detailList.length > 0) {
-		return <DetailSection key={header} header={header} details={detailList}></DetailSection>
-	}
+	return detailList;
 }
 
+/**
+ * Return 'yes' or 'no' depending on whether the value is truthy or falsy.
+ * @param {number} value - The value to check for truthy or falsy.
+ * @return 'Yes' for a truthy value or 'No' for a falsy value.
+ */
 function yesOrNo(value) {
 	value = parseInt(value);
 
@@ -257,6 +315,12 @@ function yesOrNo(value) {
 	}
 }
 
+/**
+ * Normalize a string that is in camel case form.
+ * @param {string} string - The string that is in camel case form.
+ * @param {string} type - Either 'key' or 'value' in which 'key' is in this camelCase form and 'value' is in this CamelCase form.
+ * @return the normalized string.
+ */
 function normalizeString(string, type) {
 
 	// Add spaces between words.
