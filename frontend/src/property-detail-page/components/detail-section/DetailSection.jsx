@@ -17,8 +17,8 @@ export function DetailSection({ header, details }) {
 		cardDisplay = {  
 			padding: '20px',
 			border: 'solid black 1px',
-			'background-color': 'white',	
-			'border-radius': '15px',
+			backgroundColor: 'white',	
+			borderRadius: '15px',
 		};
 	}
 
@@ -52,6 +52,7 @@ export function DetailSection({ header, details }) {
     // Determine if section is long.
     useLayoutEffect(() => {
         function checkIsOverflowing() {
+			setShowMore(false)
             if ((sectionText.current).clientHeight < (sectionText.current).scrollHeight) {
                 setSectionIsOverflowing(true);
             }

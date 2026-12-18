@@ -1,0 +1,21 @@
+#contact {
+	border-radius: 15px;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+	background-color: white;
+	padding: 25px;
+	margin-top: 10px;
+	margin-bottom: 10px;
+	height: 100%;
+}
+
+#contact_info {
+	top: 25px;
+}
+
+#contact_info h1 {
+	margin: 0px;
+}
+
+#contact_info p {
+	margin-top: 20px;
+}

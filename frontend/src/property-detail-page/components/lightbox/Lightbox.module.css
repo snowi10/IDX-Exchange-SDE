@@ -8,43 +8,36 @@
     background-color: rgba(0, 0, 0, 0.8);
 }
 
-#lightbox img {
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+#current_photo {
+	display: flex;
+	margin-left: auto;
+	margin-right: auto;
 }
 
 #current_photo img {
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    width: 100%;
-    height: 100%;
+	display: block;
+	width: 100%;
+	margin-left: auto;
+	margin-right: auto;
     object-fit: contain;
 }
 
 #lightbox_strip {
     display: flex;
-    position: relative;
     margin-top: 2%;
     width: 100%;
     height: 100%;
 }
 
 .strip_column {
-    display: flex;
-    position: relative;
-    padding: 5px;
+    display: inline-block;
+	padding: 5px;
     margin-left: auto;
     margin-right: auto;
 }
 
 .strip_column img {
     display: block;
-    position: relative;
     margin-left: auto;
     margin-right: auto;
     width: 100%;
@@ -60,7 +53,7 @@
     position: absolute;
     object-fit: contain;
     top: 32%;
-    width: 50px;
+    width: 45px;
     height: 45px;
     font-size: 30px;
     font-weight: bold;

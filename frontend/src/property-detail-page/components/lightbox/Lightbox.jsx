@@ -2,6 +2,7 @@ import { useState } from 'react';
 import styles from './Lightbox.module.css';
 import loading_photo from '../../../assets/loading_photo.jpg'; 
 
+// TODO: Fix lightbox image borders taking up too much space. 
 /**
  * The component for displaying all photos of a property in a lightbox.
  * @param {array} photos - The list of URLs of photos for a property. 
@@ -13,8 +14,9 @@ import loading_photo from '../../../assets/loading_photo.jpg';
  * @param {function} handleOnNextClick - To handle clicking to the next photo.
  * @param {function} handleOnBackgroundClick - To handle clicking on the background of the lightbox (exiting).
  * @param {function} handleOnPhotoClick - To handle clicking on the photos of the lightbox.
+ * @param {function} handleOnCurrentPhotoClick - To handle clicking on the current photo shown in the lightbox.
  */
-export function Lightbox({ photos, display, currentPhoto, maxStripPhotos, startStripPhoto, handleOnPrevClick, handleOnNextClick, handleOnBackgrounClick, handleOnPhotoClick }) {
+export function Lightbox({ photos, display, currentPhoto, maxStripPhotos, startStripPhoto, handleOnPrevClick, handleOnNextClick, handleOnBackgroundClick, handleOnPhotoClick, handleOnCurrentPhotoClick }) {
     const [photoIsLoading, setPhotoIsLoading] = useState(new Array(photos.length).fill(true));
     let strip = [];
     let count = 0;
@@ -54,9 +56,9 @@ export function Lightbox({ photos, display, currentPhoto, maxStripPhotos, startS
     }
 
     return (
-        <div id={styles.lightbox} style={setDisplay} onClick={() => handleOnBackgrounClick()}>
+        <div id={styles.lightbox} style={setDisplay} onClick={() => handleOnBackgroundClick()}>
             <div id={styles.current_photo}>
-                <img src={photos[currentPhoto]}></img>
+                <img src={photos[currentPhoto]} onClick={(e) => handleOnCurrentPhotoClick(e)}></img>
             </div>
             <button id={prevButtonStyle} type="button" style={buttonDisplay} onClick={(e) => handleOnPrevClick(e)}>{'<'}</button>
             <button id={nextButtonStyle} type="button" style={buttonDisplay} onClick={(e) => handleOnNextClick(e)}>{'>'}</button>
