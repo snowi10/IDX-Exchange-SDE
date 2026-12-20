@@ -253,7 +253,6 @@ function createMainDetailSection(details) {
  */
 function createDescriptionSection(description) {
 	const header = 'Hear More';
-
 	if (description) {
 		return <DetailSection key={header} header={header} details={<p>{description}</p>}></DetailSection>	
 	}
@@ -266,7 +265,7 @@ function createDescriptionSection(description) {
  * @return the DetailSection component.
  */
 function createDetailSection(details, header) {
-	const detailList = createDetailList(details);
+	const detailList = createDetailList(details, true);
 	if (detailList.length > 0) {
 		return <DetailSection key={header} header={header} details={detailList}></DetailSection>
 	}
@@ -275,28 +274,32 @@ function createDetailSection(details, header) {
 /**
  * Create the section for displaying the contact information for a property.
  * @param {object} - The values of the contact information.
- * @param {object} - To specify whether the contact information will be stuck to the screen or not.
+ * @param {object} - Specifies whether the contact information will be stuck to the screen or not.
  * @return the Contact component.
  */
 function createContactSection(details, display) {
-	const detailList = createDetailList(details);
+	const detailList = createDetailList(details, false);
 	return <Contact details={detailList} display={display}></Contact>
 }
 
 /**
  * Create a list <div>'s containing the detail of a property using key-value pairs.
  * @param {object} details - The keys and values of the details that will be in the <div>. 
- * @return the list of <div>'s containg the property details.
+ * @param {boolean} normalizeValue - Specifies whether to normalize the value or not. 
+ * @return the list of <div>'s containing the property details.
  */
-function createDetailList(details) {
+function createDetailList(details, normalizeValue) {
 	const detailList = [];
 
 	Object.entries(details).forEach(([key, value]) => {
 		if (value || value === 0) {
 			const normalizedKey = normalizeString(key.toString(), 'key');
-			const normalizedValue = normalizeString(value.toString(), 'value');
-			
-			detailList.push(<div key={key}><p><b>{normalizedKey}:</b> {normalizedValue}</p></div>);
+			if (normalizeValue) {
+			detailList.push(<div key={key}><p><b>{normalizedKey}:</b> {normalizeString(value.toString(), 'value')}</p></div>);
+			}
+			else {
+				detailList.push(<div key={key}><p><b>{normalizedKey}:</b> {value}</p></div>);
+			}
 		}
 	});
 
