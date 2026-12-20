@@ -8,6 +8,7 @@ import { errorBoundaryMessage } from '../../utils/errorBoundaryMessage';
 import styles from './ListingsPage.module.css';
 
 // TODO: Create custom hook for setting previous session state.
+// TODO: Fix property page not resetting to the first page when applying the 'Sort by' filters.
 /**
  * The component for the main property listings page.
  */
@@ -30,7 +31,7 @@ export default function ListingsPage() {
     lastPropertyNum = lastPropertyNum > totalProperties ? totalProperties : lastPropertyNum;
 
     // Handle filters form submission in the PropertyFilters component.
-    function handleOnSubmit(e) {
+    function handleSubmit(e) {
         e.preventDefault();
         let currentFilters = { ...filters, offset: 0 };
 
@@ -105,7 +106,7 @@ export default function ListingsPage() {
     }
 
     // Handle showing the 'Order' filter when the 'Sort by' filter changes.
-    function handleOnSortByChange(e) {
+    function handleSortByChange(e) {
 
         // Only allow filter changes if the page is not currently loading.
         if (loading) {
@@ -204,7 +205,7 @@ export default function ListingsPage() {
         return (
             <ErrorBoundary fallback={errorBoundaryMessage()}>
                 <div id={styles.properties_body}>
-                    <PropertyFilters onSubmit={handleOnSubmit} onFilterChange={handleFilterChange} onClearFilters={handleClearFilters} filters={filters} onSortByChange={handleOnSortByChange} showOrderBy={showOrderBy} />
+                    <PropertyFilters onSubmit={handleSubmit} onFilterChange={handleFilterChange} onClearFilters={handleClearFilters} filters={filters} onSortByChange={handleSortByChange} showOrderBy={showOrderBy} />
                     <div>Loading...</div>
                 </div>
             </ErrorBoundary>
@@ -216,7 +217,7 @@ export default function ListingsPage() {
         return (
             <ErrorBoundary fallback={errorBoundaryMessage()}>
                 <div id={styles.properties_body}>
-                    <PropertyFilters onSubmit={handleOnSubmit} onFilterChange={handleFilterChange} onClearFilters={handleClearFilters} filters={filters} onSortByChange={handleOnSortByChange} showOrderBy={showOrderBy} />
+                    <PropertyFilters onSubmit={handleSubmit} onFilterChange={handleFilterChange} onClearFilters={handleClearFilters} filters={filters} onSortByChange={handleSortByChange} showOrderBy={showOrderBy} />
                     <div id={styles.showing}>Showing {totalProperties} out of {totalProperties} properties</div>
                     <div>No properties found.</div>
                 </div>
@@ -228,7 +229,7 @@ export default function ListingsPage() {
     return (
         <ErrorBoundary fallback={errorBoundaryMessage()}>
             <div id={styles.properties_body}>
-                <PropertyFilters onSubmit={handleOnSubmit} onFilterChange={handleFilterChange} onClearFilters={handleClearFilters} filters={filters} onSortByChange={handleOnSortByChange} showOrderBy={showOrderBy} />
+                <PropertyFilters onSubmit={handleSubmit} onFilterChange={handleFilterChange} onClearFilters={handleClearFilters} filters={filters} onSortByChange={handleSortByChange} showOrderBy={showOrderBy} />
                 <div id={styles.showing}>Showing {firstPropertyNum}-{lastPropertyNum} out of {totalProperties} properties</div>
                 <div className={styles.property_grid}>{properties}</div>
                 <Pagination onPrevClick={handlePrevClick} onNextClick={handleNextClick} onPageClick={handlePageClick} currentPage={currentPage} itemsPerPage={itemsPerPage} firstPropertyNum={firstPropertyNum} lastPropertyNum={lastPropertyNum} totalProperties={totalProperties} /> 
