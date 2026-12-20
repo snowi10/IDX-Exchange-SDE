@@ -7,6 +7,7 @@ A real estate marketplace website for an internship project at IDX Exchange.
 - React.js version 19.3.1
 - React Router version 8.5.0
 ## Setup
+
 ## API Endpoints
 ```
 /api/properties?{params}
@@ -24,14 +25,18 @@ A real estate marketplace website for an internship project at IDX Exchange.
     ```
     /api/properties?limit=20&offset=10&city=Irvine&beds=2&baths=1&maxPrice=1000000
     ```
+<hr></hr>
+
 ```
 /api/properties/:id
 ```
 - Returns a property with the specified ID (number).
 - Example:
     ```
-        /api/properties/123456789
+    /api/properties/123456789
     ```
+<hr></hr>
+
 ```
 /api/properties/:id/openhouse
 ```
@@ -206,3 +211,4 @@ A real estate marketplace website for an internship project at IDX Exchange.
 ## Known Issues 
 - Exiting the lightbox on smaller screens does not work properly.
 - Filtering using the 'Sort by' filter does not reset to the first page.
+- The 'Show more' button on the property detail page may glitch and disappear when resizing the browser.
