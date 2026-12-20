@@ -4,7 +4,7 @@ import { fetchProperties } from '../../api/client';
 import { PropertyCard } from './components/property-card/PropertyCard';
 import { PropertyFilters } from './components/property-filters/PropertyFilters';
 import { Pagination } from './components/pagination/Pagination';
-import { errorBoundaryMessage } from '../../util/errorBoundaryMessage';
+import { errorBoundaryMessage } from '../../utils/errorBoundaryMessage';
 import styles from './ListingsPage.module.css';
 
 // TODO: Create custom hook for setting previous session state.

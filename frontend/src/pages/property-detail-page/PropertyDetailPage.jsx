@@ -2,15 +2,15 @@ import { useParams, useLocation } from 'react-router';
 import { useEffect, useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { fetchPropertyDetail, fetchOpenhouseDetail } from '../../api/client';
-import { createFullAddress } from '../../util/createFullAddress.js';
-import { yesOrNo } from '../../util/yesOrNo.js';
-import { normalizeString } from '../../util/normalizeString.js';
+import { createFullAddress } from '../../utils/createFullAddress.js';
+import { yesOrNo } from '../../utils/yesOrNo.js';
+import { normalizeString } from '../../utils/normalizeString.js';
 import { PropertyImageGallery } from './components/property-image-gallery/PropertyImageGallery.jsx';
 import { Openhouse } from './components/openhouse/Openhouse.jsx';
 import { PropertyMap } from './components/property-map/PropertyMap.jsx';
 import { DetailSection } from './components/detail-section/DetailSection.jsx';
 import { Contact } from './components/contact/Contact.jsx';
-import { errorBoundaryMessage } from '../../util/errorBoundaryMessage.jsx';
+import { errorBoundaryMessage } from '../../utils/errorBoundaryMessage.jsx';
 import styles from './PropertyDetailPage.module.css';
 
 /**
