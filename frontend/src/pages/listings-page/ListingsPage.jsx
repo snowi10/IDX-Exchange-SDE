@@ -8,7 +8,6 @@ import { errorBoundaryMessage } from '../../utils/errorBoundaryMessage';
 import styles from './ListingsPage.module.css';
 
 // TODO: Create custom hook for setting previous session state.
-// TODO: Fix property page not resetting to the first page when applying the 'Sort by' filters.
 /**
  * The component for the main property listings page.
  */
@@ -52,7 +51,7 @@ export default function ListingsPage() {
         sessionStorage.setItem('filters', JSON.stringify(currentFilters));
         sessionStorage.setItem('currentPage', String(0));
 
-		getProperties(filters, setFilters, setProperties, setTotalProperties, setItemsPerPage, setErrorMessage, setLoading);
+		getProperties(currentFilters, setFilters, setProperties, setTotalProperties, setItemsPerPage, setErrorMessage, setLoading);
     }
     
     // Handle changing filters in the PropertyFilters component.
