@@ -3,7 +3,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { PropertyFilters } from '../pages/listings-page/components/property-filters/PropertyFilters';
 
 describe('PropertyFilters', () => {
-    test('display filters from user input', async () => {
+    test('displaying filters with user input', async () => {
         const mockFilters = { city: 'Irvine', beds: 3, baths: 4 }
 
         render(<PropertyFilters filters={mockFilters} />);
@@ -13,7 +13,7 @@ describe('PropertyFilters', () => {
         expect(screen.getByDisplayValue('4')).toBeInTheDocument();
     });
 
-    test('filter button', () => {
+    test('clicking on filter button', () => {
         const filteredText = 'Filtered';
         const mockFiltering = () => render(<div>{filteredText}</div>);
 
@@ -26,7 +26,7 @@ describe('PropertyFilters', () => {
 
     });
 
-    test('clear filters button', () => {
+    test('clicking on clear filters button', () => {
         const clearedText = 'Cleared';
         const mockClearingFilters = () => render(<div>{clearedText}</div>);
 

@@ -10,7 +10,7 @@ describe ('fetchProperties', () => {
         mockFetch.mockClear();
     });
 
-    test('fetch property', async () => {
+    test('fetching a property', async () => {
         const mockProperty = {
             "total": 1,
             "limit": 20,
@@ -40,7 +40,7 @@ describe ('fetchProperties', () => {
         expect(propertyData).toEqual(mockProperty);
     })
 
-    test('handle API errors', async () => {
+    test('handling API errors', async () => {
         mockFetch.mockResolvedValueOnce({
             status: 400,
             json: () => Promise.resolve({ message: 'Bad Request' })
@@ -51,7 +51,7 @@ describe ('fetchProperties', () => {
         expect(mockFetch).toHaveBeenCalledWith('/api/properties?error');
     })
 
-    test('handle network failures', async () => {
+    test('handling network failures', async () => {
         const networkError = new TypeError('Failed to fetch.');
 
         mockFetch.mockRejectedValueOnce(networkError);

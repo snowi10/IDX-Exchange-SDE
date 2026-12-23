@@ -9,7 +9,7 @@ describe('Pagination', () => {
     const mockLastPropertyNum = (mockCurrentPage + 1) * mockItemsPerPage;
     const mockTotalProperties = 1000;
 
-    test('first page button', () => {
+    test('clicking on first page button', () => {
         const firstPageText = 'On first page';
         const mockClickingPageButton = () => render(<div>{firstPageText}</div>);
 
@@ -19,8 +19,9 @@ describe('Pagination', () => {
         const firstPageButton = screen.getByText(1);
         fireEvent.click(firstPageButton);
         expect(screen.getByText(firstPageText)).toBeInTheDocument();
-    })
-    test('last page button', () => {
+    });
+
+    test('clicking on last page button', () => {
         const lastPageText = 'On last page';
         const mockClickingPageButton = () => render(<div>{lastPageText}</div>);
 
@@ -31,8 +32,9 @@ describe('Pagination', () => {
         const lastPageButton = screen.getByText(lastPageNumber);
         fireEvent.click(lastPageButton);
         expect(screen.getByText(lastPageText)).toBeInTheDocument();
-    })
-    test('current page button', () => {
+    });
+
+    test('clicking on current page button', () => {
         const currentPageText = 'On current page';
         const mockClickingPageButton = () => render(<div>{currentPageText}</div>);
 
@@ -43,8 +45,9 @@ describe('Pagination', () => {
         const currentPageButton = screen.getByText(currentPageNumber);
         fireEvent.click(currentPageButton);
         expect(screen.getByText(currentPageText)).toBeInTheDocument();
-    })
-    test('proceeding page button', () => {
+    });
+
+    test('clicking on proceeding page button', () => {
         const proceedingPageText = 'On proceeding page';
         const mockClickingPageButton = () => render(<div>{proceedingPageText}</div>);
 
@@ -56,8 +59,9 @@ describe('Pagination', () => {
         fireEvent.click(proceedingPageButton);
         expect(screen.getByText(proceedingPageText)).toBeInTheDocument();
 
-    })
-    test('preceding page button', () => {
+    });
+
+    test('clicking on preceding page button', () => {
         const precedingPageText = 'On preceding page';
         const mockClickingPageButton = () => render(<div>{precedingPageText}</div>);
 
@@ -69,13 +73,14 @@ describe('Pagination', () => {
         fireEvent.click(precedingPageButton);
         expect(screen.getByText(precedingPageText)).toBeInTheDocument();
     })
-    test('ellipsis', () => {
+    test('showing ellipsis', () => {
         const lastPageNumber = Math.ceil(mockTotalProperties/mockItemsPerPage);
         render(<Pagination currentPage={mockCurrentPage} itemsPerPage={mockItemsPerPage} firstPropertyNum={mockFirstPropertyNum} lastPropertyNum={mockLastPropertyNum} totalProperties={mockTotalProperties} />);
         expect(screen.getByText((_, element) => element.textContent === '1...')).toBeInTheDocument();
         expect(screen.getByText((_, element) => element.textContent === `...${lastPageNumber}`)).toBeInTheDocument();
-    })
-    test('no ellipsis', () => {
+    });
+
+    test('showing no ellipsis', () => {
         const mockCurrentPage = 1;
         const mockItemsPerPage = 5;
         const mockFirstPropertyNum = (mockItemsPerPage * mockCurrentPage) + 1;
@@ -86,6 +91,6 @@ describe('Pagination', () => {
         render(<Pagination currentPage={mockCurrentPage} itemsPerPage={mockItemsPerPage} firstPropertyNum={mockFirstPropertyNum} lastPropertyNum={mockLastPropertyNum} totalProperties={mockTotalProperties} />);
         expect(screen.queryByText((_, element) => element.textContent === '1...')).not.toBeInTheDocument();
         expect(screen.queryByText((_, element) => element.textContent === `...${lastPageNumber}`)).not.toBeInTheDocument();
-    })
+    });
 
-})
+});

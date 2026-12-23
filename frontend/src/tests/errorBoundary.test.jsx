@@ -7,8 +7,8 @@ const MockError = () => {
     throw new Error('error');
 }
 
-describe('error boundary', () => {
-    test('show error boundary message', () => {
+describe('ErrorBoundary', () => {
+    test('showing error boundary message', () => {
         render(<ErrorBoundary fallback={errorBoundaryMessage()}>
             <MockError />
         </ErrorBoundary>);
