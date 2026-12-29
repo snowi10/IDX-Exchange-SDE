@@ -1,4 +1,3 @@
-
 # IDX-Exchange-SDE
 A real estate marketplace website for an internship project at IDX Exchange.
 ## Tech Stack
@@ -96,6 +95,7 @@ Example:
 ```
 /api/properties/:id
 ```
+
 Returns a property with the specified ID (number).
 
 Example:
