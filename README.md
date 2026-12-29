@@ -1,3 +1,4 @@
+
 # IDX-Exchange-SDE
 A real estate marketplace website for an internship project at IDX Exchange.
 ## Tech Stack
@@ -7,28 +8,25 @@ A real estate marketplace website for an internship project at IDX Exchange.
 - React.js version 19.3.1
 - React Router version 8.5.0
 ## Setup
-<details>
-    <summary>Click to see setup guide</summary>
-
 1. Download the source code.
 2. Install dependencies specified in both package.json files from the backend directory and the frontend directory.
 
-Example installation through the terminal:
+    Example installation through the terminal:
     ```
     npm install react
     ```
-3. Create a .env file in the backend directory and set these environment variables: 
-- HOST
-- MYSQL_USERNAME
-- MYSQL_ROOT_PASSWORD
-- MYSQL_DATABASE
-- DATABASE_PORT
-- BACKEND_PORT
-- FRONTEND_PORT 
-- DATABASE_URL
-- FRONTEND_URL 
-
-Example .env file:
+3. Create a .env file in the backend directory and set these environment variables:
+    - HOST
+    - MYSQL_USERNAME
+    - MYSQL_ROOT_PASSWORD
+    - MYSQL_DATABASE
+    - DATABASE_PORT
+    - BACKEND_PORT
+    - FRONTEND_PORT 
+    - DATABASE_URL
+    - FRONTEND_URL
+   
+    Example backend .env file:
     ```
     HOST=myhost
     MYSQL_USERNAME=myusername
@@ -41,11 +39,11 @@ Example .env file:
     FRONTEND_URL=https://${HOST}:${FRONTEND_PORT}
     ```
 4. Create a .env file in the frontend directory and set these environment variables: 
-- FRONTEND_PORT
-- VITE_BACKEND_URL
-- VITE_GOOGLE_MAPS_API_KEY
+    - FRONTEND_PORT
+    - VITE_BACKEND_URL
+    - VITE_GOOGLE_MAPS_API_KEY
 
-Example .env file:
+    Example frontend .env file:
     ```
     FRONTEND_PORT=9012
     VITE_BACKEND_URL=https://myhost:5678
@@ -53,30 +51,28 @@ Example .env file:
     ```
 5. Ensure that your database is running.
 
-Example starting a database in a docker container through the terminal:
+    Example starting a database in a docker container through the terminal:
     ```
     docker start my_database_container
     ```
 6. Move into the backend directory and run the server in development mode.
 
-Example running the backend development server through the terminal:
+    Example running the backend development server through the terminal:
     ```
     npm run dev
     ```
 7. Move into the frontend directory and run the server in development mode.
 
-Example running the frontend development server through the terminal:
+    Example running the frontend development server through the terminal:
     ```
     npm run dev
     ```
-8. Navigate to the site through a web browser using the frontend URL.
+8. Navigate to the frontend server through a web browser using the frontend URL.
 
-Example frontend URL:
+    Example frontend URL:
     ```
     https://myhost:9012
     ```
-</details>
-
 ## API Endpoints
 ```
 /api/properties?{params}
@@ -284,3 +280,4 @@ Example:
 - Exiting the lightbox on smaller screens does not work properly.
 - Filtering using the 'Sort by' filter does not reset to the first page.
 - The 'Show more' button on the property detail page may glitch and disappear when resizing the browser.
+
