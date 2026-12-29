@@ -10,7 +10,7 @@ A real estate marketplace website for an internship project at IDX Exchange.
 1. Download the source code.
 2. Install dependencies specified in both package.json files from the backend directory and the frontend directory.
 
-    Example installation through the terminal:
+    Example dependency installation through the terminal:
     ```
     npm install react
     ```
@@ -25,7 +25,7 @@ A real estate marketplace website for an internship project at IDX Exchange.
     - DATABASE_URL
     - FRONTEND_URL
    
-    Example backend .env file:
+    Example .env file in the backend:
     ```
     HOST=myhost
     MYSQL_USERNAME=myusername
@@ -42,7 +42,7 @@ A real estate marketplace website for an internship project at IDX Exchange.
     - VITE_BACKEND_URL
     - VITE_GOOGLE_MAPS_API_KEY
 
-    Example frontend .env file:
+    Example .env file in the frontend:
     ```
     FRONTEND_PORT=9012
     VITE_BACKEND_URL=https://myhost:5678
@@ -54,19 +54,13 @@ A real estate marketplace website for an internship project at IDX Exchange.
     ```
     docker start my_database_container
     ```
-6. Move into the backend directory and run the server in development mode.
+6. Move into the backend directory and run the server in development mode. Similarly, move into the frontend directory and run the server in development mode.
 
-    Example running the backend development server through the terminal:
+    Example running the development server through the terminal:
     ```
     npm run dev
-    ```
-7. Move into the frontend directory and run the server in development mode.
 
-    Example running the frontend development server through the terminal:
-    ```
-    npm run dev
-    ```
-8. Navigate to the frontend server through a web browser using the frontend URL.
+7. Finally, navigate to the URL of the frontend server in a web browser.
 
     Example frontend URL:
     ```
@@ -76,6 +70,7 @@ A real estate marketplace website for an internship project at IDX Exchange.
 ```
 /api/properties?{params}
 ```
+
 Returns a list of properties with the following optional parameters:
 - limit (number)
 - offset (number)
@@ -86,10 +81,7 @@ Returns a list of properties with the following optional parameters:
 - minPrice (number)
 - maxPrice (number)
 
-Example:
-    ```
-    /api/properties?limit=20&offset=10&city=Irvine&beds=2&baths=1&maxPrice=1000000
-    ```
+Example: `/api/properties?limit=20&offset=10&city=Irvine&beds=2&baths=1&maxPrice=1000000`
 <hr></hr>
 
 ```
@@ -98,10 +90,7 @@ Example:
 
 Returns a property with the specified ID (number).
 
-Example:
-    ```
-    /api/properties/123456789
-    ```
+Example: `/api/properties/123456789`
 <hr></hr>
 
 ```
@@ -109,10 +98,7 @@ Example:
 ```
 Returns the openhouse details of a property with the specified ID (number).
 
-Example:
-    ```
-    /api/properties/123456789/openhouse
-    ```
+Example: `/api/properties/123456789/openhouse`
 ## Current Features
 - Filter by city, zip code, beds, baths, max price, and/or min price.
 - Sort by price, date listed, square feet, or beds with order by low-to-high or high-to-low.
@@ -280,4 +266,3 @@ Example:
 - Exiting the lightbox on smaller screens does not work properly.
 - Filtering using the 'Sort by' filter does not reset to the first page.
 - The 'Show more' button on the property detail page may glitch and disappear when resizing the browser.
-
