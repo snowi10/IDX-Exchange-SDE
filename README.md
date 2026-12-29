@@ -68,7 +68,7 @@ Example frontend URL:
 ```
 https://myhost:9012
 ```
-<details>
+</details>
 
 ## API Endpoints
 ```
