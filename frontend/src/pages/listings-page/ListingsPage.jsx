@@ -366,7 +366,7 @@ function saveState(keyname, value, setState, valueType) {
 		break;
 
 		default:
-			throw new Error('Invalid value type to save in sessions storage');
+			throw new Error('Invalid value type to save in session storage');
 	}
 
 	setState(value);
