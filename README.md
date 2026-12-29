@@ -59,6 +59,7 @@ A real estate marketplace website for an internship project at IDX Exchange.
     Example running the development server through the terminal:
     ```
     npm run dev
+    ```
 
 7. Finally, navigate to the URL of the frontend server in a web browser.
 
