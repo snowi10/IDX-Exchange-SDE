@@ -7,44 +7,106 @@ A real estate marketplace website for an internship project at IDX Exchange.
 - React.js version 19.3.1
 - React Router version 8.5.0
 ## Setup
+<details>
+
+1. Download the source code.
+2. Install dependencies specified in both package.json files from the backend directory and the frontend directory.
+Example installation through the terminal:
+```
+npm install react
+```
+3. Create a .env file in the backend directory and set these environment variables: 
+- HOST
+- MYSQL_USERNAME
+- MYSQL_ROOT_PASSWORD
+- MYSQL_DATABASE
+- DATABASE_PORT
+- BACKEND_PORT
+- FRONTEND_PORT 
+- DATABASE_URL
+- FRONTEND_URL 
+Example .env file:
+```
+HOST=myhost
+MYSQL_USERNAME=myusername
+MYSQL_ROOT_PASSWORD=mypassword
+MYSQL_DATABASE=mydatabase
+DATABASE_PORT=1234
+BACKEND_PORT=5678
+FRONTEND_PORT=9012
+DATABASE_URL=https:/${HOST}:${DATABASE_PORT}
+FRONTEND_URL=https://${HOST}:${FRONTEND_PORT}
+```
+4. Create a .env file in the frontend directory and set these environment variables: 
+- FRONTEND_PORT
+- VITE_BACKEND_URL
+- VITE_GOOGLE_MAPS_API_KEY
+Example .env file:
+```
+FRONTEND_PORT=9012
+VITE_BACKEND_URL=https://myhost:5678
+VITE_GOOGLE_MAPS_API_KEY=my_google_maps_api_key
+```
+5. Ensure that your database is running.
+Example starting a database in a docker container through the terminal:
+```
+docker start my_database_container
+```
+6. Move into the backend directory and run the server in development mode.
+Example running the backend development server through the terminal:
+```
+npm run dev
+```
+
+7. Move into the frontend directory and run the server in development mode.
+Example running the frontend development server through the terminal:
+```
+npm run dev
+```
+8. Navigate to the site through a web browser using the frontend URL.
+Example frontend URL:
+```
+https://myhost:9012
+```
+<details>
 
 ## API Endpoints
 ```
 /api/properties?{params}
 ```
-- Returns a list of properties with the following optional parameters:
-    - limit (number)
-    - offset (number)
-    - city (string)
-    - zip (number)
-    - beds (number)
-    - baths (number)
-    - minPrice (number)
-    - maxPrice (number)
-- Example:
-    ```
-    /api/properties?limit=20&offset=10&city=Irvine&beds=2&baths=1&maxPrice=1000000
-    ```
+Returns a list of properties with the following optional parameters:
+- limit (number)
+- offset (number)
+- city (string)
+- zip (number)
+- beds (number)
+- baths (number)
+- minPrice (number)
+- maxPrice (number)
+Example:
+```
+/api/properties?limit=20&offset=10&city=Irvine&beds=2&baths=1&maxPrice=1000000
+```
 <hr></hr>
 
 ```
 /api/properties/:id
 ```
-- Returns a property with the specified ID (number).
-- Example:
-    ```
-    /api/properties/123456789
-    ```
+Returns a property with the specified ID (number).
+Example:
+```
+/api/properties/123456789
+```
 <hr></hr>
 
 ```
 /api/properties/:id/openhouse
 ```
-- Returns the openhouse details of a property with the specified ID (number).
-- Example:
-    ```
-    /api/properties/123456789/openhouse
-    ```
+Returns the openhouse details of a property with the specified ID (number).
+Example:
+```
+/api/properties/123456789/openhouse
+```
 ## Current Features
 - Filter by city, zip code, beds, baths, max price, and/or min price.
 - Sort by price, date listed, square feet, or beds with order by low-to-high or high-to-low.
