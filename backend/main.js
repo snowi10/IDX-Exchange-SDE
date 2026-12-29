@@ -6,7 +6,7 @@ const app = express();
 
 // Cross-origin connection.
 const corsOptions = {
-    origin: [`${process.env.CROSS_ORIGIN_DATABASE}`, `${process.env.CROSS_ORIGIN_FRONTEND}`]
+    origin: [`${process.env.DATABASE_URL}`, `${process.env.FRONTEND_URL}`]
 };
 
 app.use(cors(corsOptions));
