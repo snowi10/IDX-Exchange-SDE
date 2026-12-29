@@ -15,7 +15,7 @@ export default ({ mode }) => {
 		babel({ presets: [reactCompilerPreset()] })
 	  ],
 	  server: {
-		port: `${process.env.PORT}`,
+		port: `${process.env.FRONTEND_PORT}`,
 		proxy: {
 		  "/api": {
 			target: `${process.env.VITE_TARGET}`,
