@@ -11,7 +11,7 @@ import styles from './Pagination.module.css';
  * @param {number} lastPropertyNum - The number of the last property on the page.
  * @param {number} totalProperties - The number of total property listings.
  */
-export function Pagination({ onPrevClick, onNextClick, onPageClick, currentPage, itemsPerPage, firstPropertyNum, lastPropertyNum, totalProperties}) {
+export function Pagination({ onPrevClick, onNextClick, onPageClick, currentPage, itemsPerPage, firstPropertyNum, lastPropertyNum, totalProperties }) {
     let prevButtonStyle = styles.pagination_button;
     let nextButtonStyle = styles.pagination_button;
 

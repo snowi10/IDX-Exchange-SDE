@@ -7,7 +7,6 @@ import { Pagination } from './components/pagination/Pagination';
 import { errorBoundaryMessage } from '../../utils/errorBoundaryMessage';
 import styles from './ListingsPage.module.css';
 
-// TODO: Create custom hook for setting previous session state.
 /**
  * The component for the main property listings page.
  */
@@ -45,11 +44,9 @@ export default function ListingsPage() {
                 currentFilters = { ...currentFilters, minPrice: filters.maxPrice };
             }
         }
-
-		setFilters(currentFilters);
-        setCurrentPage(0);
-        sessionStorage.setItem('filters', JSON.stringify(currentFilters));
-        sessionStorage.setItem('currentPage', String(0));
+		
+		saveState('filters', currentFilters, setFilters, 'object');
+		saveState('currentPage', 0, setCurrentPage, 'object');
 
 		getProperties(currentFilters, setFilters, setProperties, setTotalProperties, setItemsPerPage, setErrorMessage, setLoading);
     }
@@ -84,8 +81,7 @@ export default function ListingsPage() {
             break;
         }
 
-        setFilters(currentFilters);
-		sessionStorage.setItem('filters', JSON.stringify(currentFilters));
+		saveState('filters', currentFilters, setFilters, 'object');
     }
 
     // Handle clearing filters in the PropertyFilters component.
@@ -115,13 +111,11 @@ export default function ListingsPage() {
         if (e.target.value === '') {
             delete filters?.orderBy;
             handleFilterChange(e);
-            setShowOrderBy(false);
-			sessionStorage.setItem('showOrderBy', 'false');
+			saveState('showOrderBy', false, setShowOrderBy, 'boolean');
         }
         else {
             handleFilterChange(e);
-            setShowOrderBy(true);
-			sessionStorage.setItem('showOrderBy', 'true');
+			saveState('showOrderBy', true, setShowOrderBy, 'boolean');
         }
     }
 
@@ -132,10 +126,8 @@ export default function ListingsPage() {
 
         // Only move to the previous page if applicable.
         if (currentPage > 0) {
-            setCurrentPage(prevPage);
-            setFilters(currentFilters)
-            sessionStorage.setItem('currentPage', prevPage.toString());
-            sessionStorage.setItem('filters', JSON.stringify(currentFilters));
+			saveState('currentPage', prevPage, setCurrentPage, 'number');
+			saveState('filters', currentFilters, setFilters, 'object');
 
 			getProperties(currentFilters, setFilters, setProperties, setTotalProperties, setItemsPerPage, setErrorMessage, setLoading);
         }
@@ -148,10 +140,8 @@ export default function ListingsPage() {
 
         // Only move to the next page if applicable.
         if (lastPropertyNum < totalProperties) {
-            setCurrentPage(nextPage);
-            setFilters(currentFilters);
-            sessionStorage.setItem('currentPage', nextPage.toString());
-            sessionStorage.setItem('filters', JSON.stringify(currentFilters));
+			saveState('currentPage', nextPage, setCurrentPage, 'number');
+			saveState('filters', currentFilters, setFilters, 'object');
 
 			getProperties(currentFilters, setFilters,  setProperties, setTotalProperties, setItemsPerPage, setErrorMessage, setLoading);
        }
@@ -164,10 +154,8 @@ export default function ListingsPage() {
 
         // Only move to the specified page if the user is not currently on it.
         if (parseInt(e.target.value) !== currentPage + 1) {
-            setCurrentPage(page);
-            setFilters(currentFilters);
-            sessionStorage.setItem('currentPage', page.toString());
-            sessionStorage.setItem('filters', JSON.stringify(currentFilters));
+			saveState('currentPage', page, setCurrentPage, 'number');
+			saveState('filters', currentFilters, setFilters, 'object');
 
 			getProperties(currentFilters, setFilters, setProperties, setTotalProperties, setItemsPerPage, setErrorMessage, setLoading);
         }
@@ -257,20 +245,17 @@ async function getProperties(filters, setFilters, setProperties, setTotalPropert
 		const { updatedProperties, propertyData } = createPropertyCards(response);
 
 		setProperties(updatedProperties);
-		setTotalProperties(propertyData.total);
-		sessionStorage.setItem('propertyData', JSON.stringify(response));
-		sessionStorage.setItem('totalProperties', (propertyData.total).toString());
+		saveState('propertyData', response, () => {}, 'object');
+		saveState('totalProperties', propertyData.total, setTotalProperties, 'object');
 
 		// Use the limit added in the filters object for specifying items per page.
 		// Otherwise, set the limit as the number of properties received and set items per page.
 		if (filters?.limit) {
-			setItemsPerPage(filters.limit);
-			sessionStorage.setItem('itemsPerPage', (filters.limit).toString());
+			saveState('itemsPerPage', filters.limit, setItemsPerPage, 'number');
 		}
 		else {
 			setFilters({ ...filters, limit: updatedProperties.length })
-			setItemsPerPage(updatedProperties.length); 
-			sessionStorage.setItem('itemsPerPage', updatedProperties.length);
+			saveState('itemsPerPage', updatedProperties.length, setItemsPerPage, 'number');
 		}
     }
     catch (error) {
@@ -358,4 +343,32 @@ function filtersToString(filters) {
     });
 
     return filtersString;
+}
+
+/**
+ * Save states when refreshing page.
+ * @param {string} keyname - The name to use as the key when saving the value in the session storage.
+ * @param {any} value - The value to set the state and to save in the session storage.
+ * @param {function} setState - To set the state with the value.
+ * @param {string} valueType - The type of the value. Must be either 'object', 'number', or 'boolean'. 
+ */
+function saveState(keyname, value, setState, valueType) {
+	let stringValue;
+
+	switch (valueType) {
+		case 'object':
+			stringValue = JSON.stringify(value);
+		break;
+
+		case 'number':
+		case 'boolean':
+			stringValue = value.toString();
+		break;
+
+		default:
+			throw new Error('Invalid value type to save in session storage');
+	}
+
+	setState(value);
+	sessionStorage.setItem(keyname, stringValue);
 }

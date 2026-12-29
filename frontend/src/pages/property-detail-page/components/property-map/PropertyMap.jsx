@@ -10,6 +10,6 @@ export function PropertyMap({ latitude, longitude }) {
     <div> 
 		<h1><b>Location</b></h1>
 		<hr></hr>
-        <iframe src={`https://www.google.com/maps/embed/v1/place?key=${process.env.VITE_GOOGLE_MAPS_API_KEY}&q=${latitude},${longitude}`}></iframe>
+        <iframe src={`https://www.google.com/maps/embed/v1/place?key=${import.meta.env.VITE_GOOGLE_MAPS_API_KEY}&q=${latitude},${longitude}`}></iframe>
     </div>);
 }
