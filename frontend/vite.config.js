@@ -18,7 +18,7 @@ export default ({ mode }) => {
 		port: `${process.env.FRONTEND_PORT}`,
 		proxy: {
 		  "/api": {
-			target: `${process.env.VITE_TARGET}`,
+			target: `${process.env.VITE_BACKEND_URL}`,
 			changeOrigin: true,
 			secure: false,
 		  },
